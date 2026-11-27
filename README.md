@@ -83,35 +83,25 @@ const tanmay = {
 <!-- ═══════════════ HOW I BUILD ═══════════════ -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%E2%9A%A1%20How%20I%20Build%20Systems&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="How I Build Systems" />
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=1&pause=100000&color=8B98A9&center=true&vCenter=true&width=600&height=28&lines=REQUEST%20%20%E2%86%92%20%20RESPONSE%20%20%C2%B7%20%20THE%20LIFE%20OF%20A%20API%20CALL" alt="REQUEST  →  RESPONSE  ·  THE LIFE OF A API CALL" />
-</p>
+<div align="center">
 
-<p align="center"><b>REQUEST</b> &nbsp;→</p>
+| ① GATEWAY | ② AUTH | ③ SERVICE | ④ DATA | ⑤ EVENTS |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="https://skillicons.dev/icons?i=nginx&theme=dark" width="56" alt="nginx" /> | <img src="https://skillicons.dev/icons?i=nodejs&theme=dark" width="56" alt="nodejs" /> | <img src="https://skillicons.dev/icons?i=nestjs&theme=dark" width="56" alt="nestjs" /> | <img src="https://skillicons.dev/icons?i=postgres,redis&theme=dark" width="112" alt="postgres,redis" /> | <img src="https://skillicons.dev/icons?i=kafka&theme=dark" width="56" alt="kafka" /> |
+| <sub>Nginx · TLS<br>Rate limiting</sub> | <sub>JWT · OAuth2<br>RBAC</sub> | <sub>NestJS<br>Microservices</sub> | <sub>PostgreSQL<br>Redis cache</sub> | <sub>Kafka<br>Async workers</sub> |
 
-<p align="center">
-  <img src="https://img.shields.io/badge/01-CLIENT-0b2533?style=for-the-badge&labelColor=05080c&logo=googlechrome&logoColor=00D9FF" alt="CLIENT" /> <b>➜</b> <img src="https://img.shields.io/badge/02-NGINX-0b2533?style=for-the-badge&labelColor=05080c&logo=nginx&logoColor=00D9FF" alt="NGINX" /> <b>➜</b> <img src="https://img.shields.io/badge/03-AUTH-0b2533?style=for-the-badge&labelColor=05080c&logo=jsonwebtokens&logoColor=00D9FF" alt="AUTH" /> <b>➜</b> <img src="https://img.shields.io/badge/04-SERVICE-0b2533?style=for-the-badge&labelColor=05080c&logo=nestjs&logoColor=00D9FF" alt="SERVICE" />
-</p>
-
-<p align="center">⬇</p>
+</div>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/05-CACHE-0b2533?style=for-the-badge&labelColor=05080c&logo=redis&logoColor=00D9FF" alt="CACHE" /> <b>➜</b> <img src="https://img.shields.io/badge/06-DATABASE-0b2533?style=for-the-badge&labelColor=05080c&logo=postgresql&logoColor=00D9FF" alt="DATABASE" /> <b>➜</b> <img src="https://img.shields.io/badge/07-EVENT-0b2533?style=for-the-badge&labelColor=05080c&logo=apachekafka&logoColor=00D9FF" alt="EVENT" />
+  <img src="https://img.shields.io/badge/REQUEST-Client%20%E2%86%92%20Gateway%20%E2%86%92%20Auth%20%E2%86%92%20Service%20%E2%86%92%20Data%20%E2%86%92%20Events-0b2533?style=for-the-badge&labelColor=05080c" alt="Request flow" />
+  <br>
+  <img src="https://img.shields.io/badge/RESPONSE-%E2%9C%94%20200%20OK%20%C2%B7%20Cached%20%C2%B7%20Logged%20%C2%B7%20Observed-00D9FF?style=for-the-badge&labelColor=05080c" alt="Response" />
 </p>
 
-<p align="center">⬇</p>
-
-<p align="center"><b>RESPONSE</b> &nbsp;←</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/200-OK-00D9FF?style=for-the-badge&labelColor=05080c&logo=json&logoColor=00D9FF" alt="OK" /> <b>⬅</b> <img src="https://img.shields.io/badge/08-SERIALIZE-0b2533?style=for-the-badge&labelColor=05080c&logo=typescript&logoColor=00D9FF" alt="SERIALIZE" /> <b>⬅</b> <img src="https://img.shields.io/badge/09-LOGIC-0b2533?style=for-the-badge&labelColor=05080c&logo=nodedotjs&logoColor=00D9FF" alt="LOGIC" />
-</p>
+<details>
+<summary><b>▸ See the full architecture</b></summary>
 
 <br>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=1&pause=100000&color=8B98A9&center=true&vCenter=true&width=600&height=28&lines=THE%20ARCHITECTURE%20I%20DESIGN%20AND%20SHIP" alt="THE ARCHITECTURE I DESIGN AND SHIP" />
-</p>
 
 <div align="center">
 
@@ -159,26 +149,6 @@ const tanmay = {
 ```
 
 </div>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=1&pause=100000&color=8B98A9&center=true&vCenter=true&width=600&height=28&lines=PRINCIPLES%20I%20BUILD%20BY" alt="PRINCIPLES I BUILD BY" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Stateless%20Services-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="Stateless Services" />
-  <img src="https://img.shields.io/badge/Idempotent%20Consumers-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="Idempotent Consumers" />
-  <img src="https://img.shields.io/badge/Cache--Aside-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="Cache-Aside" />
-  <img src="https://img.shields.io/badge/Rate%20Limiting-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="Rate Limiting" />
-  <img src="https://img.shields.io/badge/Circuit%20Breakers-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="Circuit Breakers" />
-  <img src="https://img.shields.io/badge/Horizontal%20Scaling-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="Horizontal Scaling" />
-  <img src="https://img.shields.io/badge/Observability-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="Observability" />
-  <img src="https://img.shields.io/badge/CI%2FCD%20First-0b2533?style=flat-square&labelColor=0b2533&color=0b2533" alt="CI/CD First" />
-</p>
-
-<details>
-<summary><b>▸ View interactive diagrams</b></summary>
-
-<br>
 
 ```mermaid
 %%{init: {'theme':'dark'}}%%
