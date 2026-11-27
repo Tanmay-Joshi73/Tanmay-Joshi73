@@ -97,18 +97,24 @@ const tanmay = {
 <!-- ═══════════════ ANALYTICS ═══════════════ -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%93%8A%20GitHub%20Analytics&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="GitHub Analytics" />
 
-<div align="center">
-  <img width="49%" height="195px" src="https://github-readme-stats.vercel.app/api?username=Tanmay-Joshi73&show_icons=true&count_private=true&include_all_commits=true&rank_icon=github&hide_border=true&title_color=00D9FF&icon_color=00D9FF&text_color=c9d1d9&bg_color=05080c" alt="Tanmay's GitHub Stats" />
-  <img width="49%" height="195px" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Tanmay-Joshi73&layout=compact&hide_border=true&title_color=00D9FF&text_color=c9d1d9&bg_color=05080c" alt="Top Languages" />
-</div>
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Tanmay-Joshi73&theme=tokyonight" width="49%" alt="Profile details" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Tanmay-Joshi73&theme=tokyonight" width="49%" alt="Repos per language" />
+</p>
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com/?user=Tanmay-Joshi73&hide_border=true&background=05080C&stroke=0B2533&ring=00D9FF&fire=00D9FF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=00D9FF&sideLabels=8B98A9&dates=8B98A9" alt="GitHub Streak" />
-</div>
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Tanmay-Joshi73&theme=tokyonight" width="49%" alt="Most commit language" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Tanmay-Joshi73&theme=tokyonight" width="49%" alt="Stats" />
+</p>
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Tanmay-Joshi73&bg_color=05080c&color=8b98a9&line=00d9ff&point=ffffff&area=true&area_color=00d9ff&hide_border=true" width="100%" alt="GitHub Activity Graph" />
-</div>
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Tanmay-Joshi73&theme=tokyonight&utcOffset=5.5" width="98%" alt="Productive time" />
+</p>
+
+<p align="center">
+  <sub>CONTRIBUTION HEATMAP</sub><br>
+  <img src="https://ghchart.rshah.org/00D9FF/Tanmay-Joshi73" width="95%" alt="Contribution heatmap" />
+</p>
 
 <br>
 
