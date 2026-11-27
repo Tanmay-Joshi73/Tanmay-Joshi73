@@ -1,18 +1,30 @@
-# <img src="https://raw.githubusercontent.com/MartinHeinz/MartinHeinz/master/wave.gif" width="30px" height="30px" /> Hey, I'm Tanmay Joshi
+<!-- ═══════════════ HEADER ═══════════════ -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:05080c,45:0b2533,100:00D9FF&height=250&section=header&text=Tanmay%20Joshi&fontSize=62&fontColor=ffffff&fontAlignY=38&animation=twinkling&desc=Backend%20Engineer%20%C2%B7%20Distributed%20Systems&descSize=18&descAlignY=60&descColor=aeeeff" width="100%" alt="Tanmay Joshi" />
+</p>
 
 <div align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=700&lines=Backend+Engineer;Node.js+%7C+NestJS+%7C+TypeScript;Microservices+%26+Distributed+Systems;Building+Scalable+Infrastructure" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=24&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=700&height=45&lines=Backend+Engineer;Node.js+%7C+NestJS+%7C+TypeScript;Microservices+%26+Distributed+Systems;Building+Scalable+Infrastructure" alt="Typing SVG" />
 </div>
 
-<div align="center">
-<img src="https://user-images.githubusercontent.com/74038190/212748830-4c709398-a386-4761-84d7-9e10b98fbe6e.gif" width="500"/>
-</div>
+<p align="center">
+  <a href="mailto:tanmayjoshi072@gmail.com"><img src="https://img.shields.io/badge/Email-05080c?style=for-the-badge&logo=gmail&logoColor=00D9FF" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/tanmay-joshi-a26b2726b/"><img src="https://img.shields.io/badge/LinkedIn-05080c?style=for-the-badge&logo=linkedin&logoColor=00D9FF" alt="LinkedIn" /></a>
+  <a href="https://twitter.com/tanmayjoshi73"><img src="https://img.shields.io/badge/Twitter-05080c?style=for-the-badge&logo=x&logoColor=00D9FF" alt="Twitter" /></a>
+  <a href="https://github.com/Tanmay-Joshi73"><img src="https://img.shields.io/badge/GitHub-05080c?style=for-the-badge&logo=github&logoColor=00D9FF" alt="GitHub" /></a>
+</p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/github/followers/Tanmay-Joshi73?label=Followers&style=flat-square&color=0b2533&labelColor=05080c&logo=github&logoColor=00D9FF" alt="Followers" />
+  <img src="https://komarev.com/ghpvc/?username=Tanmay-Joshi73&label=Profile%20views&color=0b2533&labelColor=05080c&style=flat-square" alt="Profile views" />
+</p>
 
-## 🚀 About Me
+<br>
 
-<img align="right" alt="Coding" width="320" src="https://user-images.githubusercontent.com/74038190/212749171-b84692a8-2b04-4e3b-93ca-ac14705da224.gif">
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%9A%80%20About%20Me&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="About Me" />
+
+<img align="right" alt="Coding" width="300" src="https://user-images.githubusercontent.com/74038190/212749171-b84692a8-2b04-4e3b-93ca-ac14705da224.gif">
 
 ```javascript
 const tanmay = {
@@ -26,12 +38,15 @@ const tanmay = {
 };
 ```
 
----
+<br clear="all">
 
-### 🎯 Current Journey
+<!-- ═══════════════ JOURNEY ═══════════════ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%8E%AF%20Current%20Journey&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="Current Journey" />
+
+<div align="center">
 
 | | |
-|---|---|
+|:---|:---|
 | 🔭 **Building** | Production-grade microservices with NestJS & Node.js |
 | 🌱 **Exploring** | Advanced system design, Kafka event streams & K8s orchestration |
 | 💡 **Focused on** | Backend architecture, database optimization & DevOps pipelines |
@@ -39,134 +54,97 @@ const tanmay = {
 | 💬 **Ask me about** | Backend. Only backend. Nothing more. |
 | 📫 **Reach me** | tanmayjoshi072@gmail.com |
 
----
+</div>
 
-## 🛠️ Tech Arsenal
+<br>
+
+<!-- ═══════════════ TECH ═══════════════ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%9B%A0%EF%B8%8F%20Tech%20Arsenal&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="Tech Arsenal" />
 
 <div align="center">
 
-### ⚙️ Core Backend
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![REST API](https://img.shields.io/badge/REST_API-005571?style=for-the-badge)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)
+**⚙️ Core Backend**<br>
+<img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,ts,graphql&theme=dark" alt="Core backend" />
 
-### 🗄️ Databases & Caching
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-D92C20?style=for-the-badge&logo=redis&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-00758F?style=for-the-badge&logo=mysql&logoColor=white)
+**🗄️ Databases & Caching**<br>
+<img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,mysql&theme=dark" alt="Databases" />
 
-### 🏗️ Architecture & Messaging
-![Microservices](https://img.shields.io/badge/Microservices-FF6F00?style=for-the-badge)
-![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-000000?style=for-the-badge&logo=apachekafka&logoColor=white)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
-![WebSockets](https://img.shields.io/badge/WebSockets-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
+**🏗️ Architecture & Messaging**<br>
+<img src="https://skillicons.dev/icons?i=kafka,rabbitmq,nginx&theme=dark" alt="Messaging" /><br>
+<sub>Microservices · WebSockets</sub>
 
-### 🔐 Auth & Integrations
-![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
-![OAuth2](https://img.shields.io/badge/OAuth2-EB5424?style=for-the-badge&logo=auth0&logoColor=white)
-![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-00A67E?style=for-the-badge)
-![AI Integration](https://img.shields.io/badge/AI_Integration-000000?style=for-the-badge&logo=openai&logoColor=white)
+**🔐 Auth & Integrations**<br>
+<img src="https://shields.io/badge/JWT-05080c?style=for-the-badge&logo=jsonwebtokens&logoColor=00D9FF" alt="JWT" />
+<img src="https://shields.io/badge/OAuth2-05080c?style=for-the-badge&logo=auth0&logoColor=00D9FF" alt="OAuth2" />
+<img src="https://shields.io/badge/Stripe-05080c?style=for-the-badge&logo=stripe&logoColor=00D9FF" alt="Stripe" />
+<img src="https://shields.io/badge/LangChain-05080c?style=for-the-badge&logo=langchain&logoColor=00D9FF" alt="LangChain" />
+<img src="https://shields.io/badge/AI%20Integration-05080c?style=for-the-badge&logo=openai&logoColor=00D9FF" alt="AI Integration" />
 
-### 🚀 DevOps & Infrastructure
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-222222?style=for-the-badge&logo=githubactions&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+**🚀 DevOps & Infrastructure**<br>
+<img src="https://skillicons.dev/icons?i=docker,kubernetes,githubactions,linux&theme=dark" alt="DevOps" />
 
-### 🔧 Languages & Tools
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![Bruno](https://img.shields.io/badge/Bruno-F37021?style=for-the-badge)
+**🔧 Languages & Tools**<br>
+<img src="https://skillicons.dev/icons?i=js,py,cpp,java,git,postman&theme=dark" alt="Languages and tools" />
 
 </div>
 
+<br>
 
-</div>
-
----
-
-## 📊 GitHub Analytics
+<!-- ═══════════════ ANALYTICS ═══════════════ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%93%8A%20GitHub%20Analytics&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="GitHub Analytics" />
 
 <div align="center">
-  <img width="49%" height="195px" src="https://github-readme-stats.vercel.app/api?username=Tanmay-Joshi73&show_icons=true&count_private=true&hide_border=true&title_color=00D9FF&icon_color=00D9FF&text_color=c9d1d9&bg_color=0d1117" alt="Tanmay's GitHub Stats" /> 
-  <img width="49%" height="195px" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Tanmay-Joshi73&layout=compact&hide_border=true&title_color=00D9FF&text_color=00D9FF&bg_color=0d1117" />
+  <img width="49%" height="195px" src="https://github-readme-stats.vercel.app/api?username=Tanmay-Joshi73&show_icons=true&count_private=true&include_all_commits=true&rank_icon=github&hide_border=true&title_color=00D9FF&icon_color=00D9FF&text_color=c9d1d9&bg_color=05080c" alt="Tanmay's GitHub Stats" />
+  <img width="49%" height="195px" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Tanmay-Joshi73&layout=compact&hide_border=true&title_color=00D9FF&text_color=c9d1d9&bg_color=05080c" alt="Top Languages" />
 </div>
 
 <div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=Tanmay-Joshi73&theme=tokyonight&hide_border=true&stroke=0000&background=0D1117&ring=00D9FF&fire=00D9FF&currStreakLabel=00D9FF" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com/?user=Tanmay-Joshi73&hide_border=true&background=05080C&stroke=0B2533&ring=00D9FF&fire=00D9FF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=00D9FF&sideLabels=8B98A9&dates=8B98A9" alt="GitHub Streak" />
 </div>
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Tanmay-Joshi73&bg_color=0d1117&color=00d9ff&line=00d9ff&point=ffffff&area=true&hide_border=true" alt="GitHub Activity Graph" />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Tanmay-Joshi73&bg_color=05080c&color=8b98a9&line=00d9ff&point=ffffff&area=true&area_color=00d9ff&hide_border=true" width="100%" alt="GitHub Activity Graph" />
 </div>
 
----
+<br>
 
-## 🏆 GitHub Achievements
+<!-- ═══════════════ TROPHIES ═══════════════ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%8F%86%20GitHub%20Achievements&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="GitHub Achievements" />
 
 <div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Tanmay-Joshi73&theme=tokyonight&no-frame=true&column=7&margin-w=15&margin-h=15" alt="GitHub Trophies" />
+  <img src="https://github-profile-trophy.vercel.app/?username=Tanmay-Joshi73&theme=tokyonight&no-frame=true&no-bg=true&column=7&margin-w=15&margin-h=15" alt="GitHub Trophies" />
 </div>
 
----
+<br>
 
-## 🌐 Connect With Me
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tanmay-joshi-a26b2726b/)
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/tanmayjoshi73)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tanmayjoshi072@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Tanmay-Joshi73)
-
-</div>
-
----
-
-## 💭 Random Dev Quote
+<!-- ═══════════════ QUOTE ═══════════════ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%92%AD%20Dev%20Quote&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="Dev Quote" />
 
 <div align="center">
   <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random Dev Quote" />
 </div>
 
----
+<br>
 
-## 🎮 When I'm Not Coding...
-
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="400" alt="Relaxing Animation"/>
-</div>
+<!-- ═══════════════ OFF DUTY ═══════════════ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%8E%AE%20When%20I'm%20Not%20Coding&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="When I'm Not Coding" />
 
 <div align="center">
-  
-**🎵 Listening to music** • **📚 Learning new technologies** • **🏃‍♂️ Staying active** • **🎮 Gaming**
-
+  <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="380" alt="Relaxing Animation"/>
 </div>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/🎵%20Music-0b2533?style=for-the-badge&labelColor=0b2533" alt="Music" />
+  <img src="https://img.shields.io/badge/📚%20Learning-0b2533?style=for-the-badge&labelColor=0b2533" alt="Learning" />
+  <img src="https://img.shields.io/badge/🏃%20Staying%20Active-0b2533?style=for-the-badge&labelColor=0b2533" alt="Staying active" />
+  <img src="https://img.shields.io/badge/🎮%20Gaming-0b2533?style=for-the-badge&labelColor=0b2533" alt="Gaming" />
+</p>
 
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=Tanmay-Joshi73&label=Profile%20views&color=00d9ff&style=for-the-badge" alt="Profile Views" />
-  <img src="https://img.shields.io/github/followers/Tanmay-Joshi73?label=Followers&style=for-the-badge&color=00d9ff" alt="GitHub Followers" />
-</div>
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<p align="center">
+  <i>⭐️ From <a href="https://github.com/Tanmay-Joshi73">Tanmay Joshi</a> — Building the web, one commit at a time! 🚀</i>
+</p>
 
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="900" alt="Footer Animation"/>
-</div>
-
----
-
-<div align="center">
-  <i>⭐️ From <a href="https://github.com/Tanmay-Joshi73">Tanmay Joshi</a> - Building the web, one commit at a time! 🚀</i>
-</div>
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,55:0b2533,100:05080c&height=130&section=footer&animation=twinkling" width="100%" alt="Footer" />
+</p>
