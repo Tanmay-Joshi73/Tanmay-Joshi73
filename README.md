@@ -63,28 +63,32 @@ const tanmay = {
 
 <div align="center">
 
-**⚙️ Core Backend**<br>
-<img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,ts,graphql&theme=dark" alt="Core backend" />
+### ⚙️ Core Backend
+<img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,ts,graphql,js&theme=dark&perline=6" width="570" alt="⚙️ Core Backend" />
 
-**🗄️ Databases & Caching**<br>
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,mysql&theme=dark" alt="Databases" />
+### 🗄️ Databases & Caching
+<img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,mysql,sqlite,prisma&theme=dark&perline=6" width="570" alt="🗄️ Databases & Caching" />
 
-**🏗️ Architecture & Messaging**<br>
-<img src="https://skillicons.dev/icons?i=kafka,rabbitmq,nginx&theme=dark" alt="Messaging" /><br>
-<sub>Microservices · WebSockets</sub>
+### 🏗️ Architecture & Messaging
+<img src="https://skillicons.dev/icons?i=kafka,rabbitmq,nginx,grafana,prometheus&theme=dark&perline=5" width="475" alt="🏗️ Architecture & Messaging" />
 
-**🔐 Auth & Integrations**<br>
-<img src="https://shields.io/badge/JWT-05080c?style=for-the-badge&logo=jsonwebtokens&logoColor=00D9FF" alt="JWT" />
-<img src="https://shields.io/badge/OAuth2-05080c?style=for-the-badge&logo=auth0&logoColor=00D9FF" alt="OAuth2" />
-<img src="https://shields.io/badge/Stripe-05080c?style=for-the-badge&logo=stripe&logoColor=00D9FF" alt="Stripe" />
-<img src="https://shields.io/badge/LangChain-05080c?style=for-the-badge&logo=langchain&logoColor=00D9FF" alt="LangChain" />
-<img src="https://shields.io/badge/AI%20Integration-05080c?style=for-the-badge&logo=openai&logoColor=00D9FF" alt="AI Integration" />
+### 🚀 DevOps & Cloud
+<img src="https://skillicons.dev/icons?i=docker,kubernetes,githubactions,linux,aws,bash&theme=dark&perline=6" width="570" alt="🚀 DevOps & Cloud" />
 
-**🚀 DevOps & Infrastructure**<br>
-<img src="https://skillicons.dev/icons?i=docker,kubernetes,githubactions,linux&theme=dark" alt="DevOps" />
+### 🌐 Frontend Basics
+<img src="https://skillicons.dev/icons?i=html,css,react,tailwind&theme=dark&perline=4" width="380" alt="🌐 Frontend Basics" />
 
-**🔧 Languages & Tools**<br>
-<img src="https://skillicons.dev/icons?i=js,py,cpp,java,git,postman&theme=dark" alt="Languages and tools" />
+### 🔧 Languages & Tools
+<img src="https://skillicons.dev/icons?i=py,cpp,java,git,github,postman,jest,vscode&theme=dark&perline=8" width="760" alt="🔧 Languages & Tools" />
+
+### 🔐 Auth & Integrations
+<img src="https://img.shields.io/badge/JWT-05080c?style=for-the-badge&logo=jsonwebtokens&logoColor=00D9FF" height="38" alt="JWT" />
+<img src="https://img.shields.io/badge/OAuth2-05080c?style=for-the-badge&logo=auth0&logoColor=00D9FF" height="38" alt="OAuth2" />
+<img src="https://img.shields.io/badge/Stripe-05080c?style=for-the-badge&logo=stripe&logoColor=00D9FF" height="38" alt="Stripe" />
+<img src="https://img.shields.io/badge/LangChain-05080c?style=for-the-badge&logo=langchain&logoColor=00D9FF" height="38" alt="LangChain" />
+<img src="https://img.shields.io/badge/AI%20Integration-05080c?style=for-the-badge&logo=openai&logoColor=00D9FF" height="38" alt="AI Integration" />
+<img src="https://img.shields.io/badge/WebSockets-05080c?style=for-the-badge&logo=socketdotio&logoColor=00D9FF" height="38" alt="WebSockets" />
+<img src="https://img.shields.io/badge/Microservices-05080c?style=for-the-badge&logo=kubernetes&logoColor=00D9FF" height="38" alt="Microservices" />
 
 </div>
 
