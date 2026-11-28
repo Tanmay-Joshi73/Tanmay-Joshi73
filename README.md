@@ -21,10 +21,52 @@
 
 <br>
 
-<!-- ═══════════════ TERMINAL ═══════════════ -->
+<!-- ═══════════════ INTRODUCTION: INTERACTIVE API TERMINAL ═══════════════ -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=15&duration=2200&pause=900&color=00D9FF&background=05080CFF&center=false&vCenter=true&multiline=true&repeat=false&width=620&height=170&lines=%24+whoami;%E2%86%92+tanmay-joshi+%C2%B7+backend+engineer;%24+cat+stack.txt;%E2%86%92+node+%C2%B7+nest+%C2%B7+kafka+%C2%B7+redis+%C2%B7+postgres;%24+.%2Fbuild+--scalable+--fast;%E2%9C%94+shipped+to+production" alt="Terminal intro" />
+  <img src="assets/terminal/help.svg" width="100%" alt="Terminal: type help to list commands" />
 </p>
+
+<p align="center"><sub>👇 <b>Run a command</b> — expand one below and watch the request travel Client → Gateway → Server → back with a response</sub></p>
+
+<details>
+<summary><code>$ whoami</code> &nbsp;·&nbsp; <sub>GET /api/v1/whoami</sub></summary>
+<p align="center"><img src="assets/terminal/whoami.svg" width="100%" alt="whoami returns 200 OK" /></p>
+</details>
+
+<details>
+<summary><code>$ stack</code> &nbsp;·&nbsp; <sub>GET /api/v1/stack</sub></summary>
+<p align="center"><img src="assets/terminal/stack.svg" width="100%" alt="stack returns 200 OK" /></p>
+</details>
+
+<details>
+<summary><code>$ education</code> &nbsp;·&nbsp; <sub>GET /api/v1/education</sub></summary>
+<p align="center"><img src="assets/terminal/education.svg" width="100%" alt="education returns 200 OK" /></p>
+</details>
+
+<details>
+<summary><code>$ focus</code> &nbsp;·&nbsp; <sub>GET /api/v1/focus</sub></summary>
+<p align="center"><img src="assets/terminal/focus.svg" width="100%" alt="focus returns 200 OK" /></p>
+</details>
+
+<details>
+<summary><code>$ contact</code> &nbsp;·&nbsp; <sub>GET /api/v1/contact</sub></summary>
+<p align="center"><img src="assets/terminal/contact.svg" width="100%" alt="contact returns 200 OK" /></p>
+</details>
+
+<details>
+<summary><code>$ hello</code> &nbsp;·&nbsp; <sub>an unknown command → 404</sub></summary>
+<p align="center"><img src="assets/terminal/404.svg" width="100%" alt="unknown command returns 404" /></p>
+</details>
+
+<details>
+<summary><code>$ sudo rm -rf /</code> &nbsp;·&nbsp; <sub>don't → 403</sub></summary>
+<p align="center"><img src="assets/terminal/403.svg" width="100%" alt="forbidden command returns 403" /></p>
+</details>
+
+<details>
+<summary><code>$ coffee</code> &nbsp;·&nbsp; <sub>→ 418</sub></summary>
+<p align="center"><img src="assets/terminal/418.svg" width="100%" alt="coffee returns 418" /></p>
+</details>
 
 <br>
 
