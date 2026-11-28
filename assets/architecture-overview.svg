@@ -1,409 +1,389 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" role="img" aria-label="Interactive Backend Architecture Pipeline: Client to Nginx, Auth, Service, Data, and Events">
-  <title>Backend Architecture Overview</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" width="100%" role="img" aria-label="Unified Backend Architecture Diagram: Client, Nginx, Auth, Service, Data, and Kafka Events">
+  <title>How I Build Systems — Unified Backend Architecture</title>
   <defs>
-    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#132636"/>
+    </pattern>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D9FF"/>
     </marker>
-    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a4a5e"/>
-    </marker>
-    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
     </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
     </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff5f56"/>
     </marker>
   </defs>
+
   <style>
-    .sans { font-family: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-    .mono { font-family: 'Fira Code','JetBrains Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace; font-variant-ligatures: none; }
-    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
-    .flow-line { stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; }
-    .flow-line-slow { stroke-dasharray: 5 7; animation: dashFlow 1.8s linear infinite; }
-    @keyframes pulseDot { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-    .live-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', Consolas, Menlo, monospace; font-variant-ligatures: none; }
 
-    /* 25s Stage Visibility and Node Highlights */
-    @keyframes stage1 { 0%,18% { opacity: 1; } 20%,98% { opacity: 0; } 100% { opacity: 1; } }
-    @keyframes stage2 { 0%,18% { opacity: 0; } 20%,38% { opacity: 1; } 40%,100% { opacity: 0; } }
-    @keyframes stage3 { 0%,38% { opacity: 0; } 40%,58% { opacity: 1; } 60%,100% { opacity: 0; } }
-    @keyframes stage4 { 0%,58% { opacity: 0; } 60%,78% { opacity: 1; } 80%,100% { opacity: 0; } }
-    @keyframes stage5 { 0%,78% { opacity: 0; } 80%,98% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+    .flow { stroke-dasharray: 4 6; animation: dash 1.1s linear infinite; }
 
-    .panel-nginx   { animation: stage1 25s linear infinite; }
-    .panel-auth    { animation: stage2 25s linear infinite; }
-    .panel-service { animation: stage3 25s linear infinite; }
-    .panel-data    { animation: stage4 25s linear infinite; }
-    .panel-events  { animation: stage5 25s linear infinite; }
-
-    .hl-nginx   { animation: stage1 25s linear infinite; }
-    .hl-auth    { animation: stage2 25s linear infinite; }
-    .hl-service { animation: stage3 25s linear infinite; }
-    .hl-data    { animation: stage4 25s linear infinite; }
-    .hl-events  { animation: stage5 25s linear infinite; }
-
-    /* Request packet moving along top pipeline */
-    @keyframes pktMove {
-      0%   { transform: translate(118px, 128px); opacity: 0; }
-      3%   { transform: translate(118px, 128px); opacity: 1; }
-      14%  { transform: translate(270px, 128px); opacity: 1; }
-      22%  { transform: translate(270px, 128px); opacity: 1; }
-      32%  { transform: translate(450px, 128px); opacity: 1; }
-      40%  { transform: translate(450px, 128px); opacity: 1; }
-      50%  { transform: translate(630px, 128px); opacity: 1; }
-      60%  { transform: translate(630px, 128px); opacity: 1; }
-      70%  { transform: translate(810px, 128px); opacity: 1; }
-      78%  { transform: translate(810px, 128px); opacity: 0; }
-      100% { transform: translate(810px, 128px); opacity: 0; }
+    /* Sync request packet along top spine: Client(75) -> Nginx(275) -> Auth(465) -> Service(655) -> Data(845) */
+    @keyframes syncTravel {
+      0%   { transform: translate(75px, 98px); opacity: 0; }
+      5%   { transform: translate(75px, 98px); opacity: 1; }
+      22%  { transform: translate(275px, 98px); opacity: 1; }
+      40%  { transform: translate(465px, 98px); opacity: 1; }
+      58%  { transform: translate(655px, 98px); opacity: 1; }
+      74%  { transform: translate(845px, 98px); opacity: 1; }
+      80%, 100% { transform: translate(845px, 98px); opacity: 0; }
     }
-    .req-pkt { animation: pktMove 25s linear infinite; }
+    .sync-pkt { animation: syncTravel 12s linear infinite; }
 
-    /* Async event packet SERVICE -> EVENTS */
-    @keyframes evtMove {
-      0%,78% { transform: translate(680px, 128px); opacity: 0; }
-      82%    { transform: translate(680px, 128px); opacity: 1; }
-      94%    { transform: translate(965px, 128px); opacity: 1; }
-      98%,100% { transform: translate(965px, 128px); opacity: 0; }
+    /* Sync HTTP 201 return packet: Service(655) -> Client(75) */
+    @keyframes respTravel {
+      0%, 72% { transform: translate(655px, 168px); opacity: 0; }
+      76%     { transform: translate(655px, 168px); opacity: 1; }
+      94%     { transform: translate(75px, 168px); opacity: 1; }
+      98%,100%{ transform: translate(75px, 168px); opacity: 0; }
     }
-    .evt-pkt { animation: evtMove 25s linear infinite; }
+    .resp-pkt { animation: respTravel 12s linear infinite; }
 
-    /* Sync 200 OK return packet SERVICE -> CLIENT */
-    @keyframes respMove {
-      0%,78% { transform: translate(630px, 198px); opacity: 0; }
-      81%    { transform: translate(630px, 198px); opacity: 1; }
-      93%    { transform: translate(100px, 198px); opacity: 1; }
-      97%,100% { transform: translate(100px, 198px); opacity: 0; }
+    /* Async Kafka event packet: Service(655) -> Events(1045) */
+    @keyframes asyncTravel {
+      0%, 60% { transform: translate(655px, 32px); opacity: 0; }
+      65%     { transform: translate(655px, 32px); opacity: 1; }
+      90%     { transform: translate(1045px, 32px); opacity: 1; }
+      96%,100%{ transform: translate(1045px, 32px); opacity: 0; }
     }
-    .resp-pkt { animation: respMove 25s linear infinite; }
+    .async-pkt { animation: asyncTravel 12s linear infinite; }
 
-    /* Progress bar indicator */
-    @keyframes progBar {
-      0%   { width: 180px; }
-      20%  { width: 360px; }
-      40%  { width: 540px; }
-      60%  { width: 720px; }
-      80%  { width: 900px; }
-      100% { width: 1060px; }
-    }
-    .prog-fill { animation: progBar 25s linear infinite; }
-
-    /* Direct SVG Hover and Click (:target) Support (active when opened directly outside img sandbox) */
-    .node-group { cursor: pointer; }
-    .node-box { transition: stroke 0.25s ease, stroke-width 0.25s ease, fill 0.25s ease; }
-    .detail-panel { transition: opacity 0.35s ease; }
-    .node-group:hover .node-box { stroke: #00D9FF; stroke-width: 2; fill: #0d1d29; }
-    a:has(#node-nginx):hover ~ #detail-panels .panel-nginx,
-    a:has(#node-auth):hover ~ #detail-panels .panel-auth,
-    a:has(#node-service):hover ~ #detail-panels .panel-service,
-    a:has(#node-data):hover ~ #detail-panels .panel-data,
-    a:has(#node-events):hover ~ #detail-panels .panel-events,
-    #node-nginx:hover ~ #detail-panels .panel-nginx,
-    #node-auth:hover ~ #detail-panels .panel-auth,
-    #node-service:hover ~ #detail-panels .panel-service,
-    #node-data:hover ~ #detail-panels .panel-data,
-    #node-events:hover ~ #detail-panels .panel-events,
-    .detail-panel:target {
-      animation: none !important;
-      opacity: 1 !important;
-    }
-    svg:has(.node-group:hover) .detail-panel:not(:hover),
-    a:has(#node-nginx):hover ~ #detail-panels .detail-panel:not(.panel-nginx),
-    a:has(#node-auth):hover ~ #detail-panels .detail-panel:not(.panel-auth),
-    a:has(#node-service):hover ~ #detail-panels .detail-panel:not(.panel-service),
-    a:has(#node-data):hover ~ #detail-panels .detail-panel:not(.panel-data),
-    a:has(#node-events):hover ~ #detail-panels .detail-panel:not(.panel-events),
-    #node-nginx:hover ~ #detail-panels .detail-panel:not(.panel-nginx),
-    #node-auth:hover ~ #detail-panels .detail-panel:not(.panel-auth),
-    #node-service:hover ~ #detail-panels .detail-panel:not(.panel-service),
-    #node-data:hover ~ #detail-panels .detail-panel:not(.panel-data),
-    #node-events:hover ~ #detail-panels .detail-panel:not(.panel-events),
-    svg:has(.detail-panel:target) .detail-panel:not(:target) {
-      animation: none !important;
-      opacity: 0 !important;
-    }
-    
+    .col-card { transition: stroke 0.25s ease, fill 0.25s ease; }
+    .col-wrap:hover .col-card { stroke: #00D9FF; stroke-width: 1.8; }
   </style>
-  <!-- Outer Frame -->
-  <rect x="1" y="1" width="1098" height="618" rx="10" fill="#05080c" stroke="#1c3a4d" stroke-width="1.5"/>
-  <!-- Header Bar -->
-  <path d="M1 11a10 10 0 0 1 10-10h1078a10 10 0 0 1 10 10v28H1z" fill="#0b2533"/>
-  <line x1="1" y1="39" x2="1099" y2="39" stroke="#1c3a4d" stroke-width="1"/>
-  <circle class="live-dot" cx="20" cy="20" r="4" fill="#00D9FF"/>
-  <text class="mono" x="32" y="24" fill="#00D9FF" font-size="11" font-weight="700">LIVE TRACE</text>
-  <text class="sans" x="550" y="24" fill="#ffffff" font-size="13" font-weight="600" text-anchor="middle">Backend Request &amp; Event-Driven Architecture Pipeline</text>
-  <text class="mono" x="1082" y="24" fill="#8B98A9" font-size="11" text-anchor="end">prod-cluster · NestJS · Kafka</text>
-  <g id="node-client" class="node-group">
-    
-    <rect class="node-box" x="26" y="78" width="128" height="100" rx="8" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.3"/>
-    <g transform="translate(90, 104)"><rect x="-12" y="-10" width="24" height="16" rx="2" fill="none" stroke="#00D9FF" stroke-width="1.6"/><line x1="-6" y1="10" x2="6" y2="10" stroke="#00D9FF" stroke-width="1.6"/></g>
-    <text class="mono" x="90" y="132" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">CLIENT</text>
-    <text class="sans" x="90" y="149" fill="#00D9FF" font-size="10.5" font-weight="600" text-anchor="middle">HTTPS · JSON</text>
-    <text class="mono" x="90" y="165" fill="#8B98A9" font-size="9.5" text-anchor="middle">Web / Mobile</text>
+
+  <!-- Architectural Canvas Background -->
+  <rect x="0" y="0" width="1160" height="760" rx="14" fill="#05080c"/>
+  <rect x="0" y="0" width="1160" height="760" rx="14" fill="url(#dot-grid)"/>
+  <rect x="1" y="1" width="1158" height="758" rx="14" fill="none" stroke="#1c3a4d" stroke-width="1.5"/>
+
+  <!-- Top Asynchronous Kafka Arc (Service -> Events) -->
+  <path d="M 655 54 L 655 32 L 1045 32 L 1045 50" fill="none" stroke="#f2cc60" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arr-a)"/>
+  <rect x="780" y="21" width="140" height="20" rx="10" fill="#0b1822" stroke="#f2cc60" stroke-width="1"/>
+  <text class="mono" x="850" y="34" fill="#f2cc60" font-size="9.5" font-weight="700" text-anchor="middle">ASYNC · KAFKA EVENT</text>
+
+  <!-- Sync 201 Created Return Arc (Service -> Client) -->
+  <path d="M 655 142 L 655 168 L 75 168 L 75 146" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arr-g)"/>
+  <rect x="275" y="157" width="190" height="20" rx="10" fill="#081a12" stroke="#3fb950" stroke-width="1"/>
+  <text class="mono" x="370" y="170" fill="#3fb950" font-size="9.5" font-weight="700" text-anchor="middle">HTTP 201 · SYNC RESPONSE</text>
+
+  <!-- Horizontal Spine Connectors -->
+  <line x1="130" y1="98" x2="210" y2="98" stroke="#1c3a4d" stroke-width="2"/>
+  <line class="flow" x1="130" y1="98" x2="210" y2="98" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <line x1="340" y1="98" x2="400" y2="98" stroke="#1c3a4d" stroke-width="2"/>
+  <line class="flow" x1="340" y1="98" x2="400" y2="98" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <line x1="530" y1="98" x2="590" y2="98" stroke="#1c3a4d" stroke-width="2"/>
+  <line class="flow" x1="530" y1="98" x2="590" y2="98" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <line x1="720" y1="98" x2="780" y2="98" stroke="#1c3a4d" stroke-width="2"/>
+  <line class="flow" x1="720" y1="98" x2="780" y2="98" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <line x1="910" y1="98" x2="978" y2="98" stroke="#2c2614" stroke-width="2"/>
+  <line class="flow" x1="910" y1="98" x2="978" y2="98" stroke="#f2cc60" stroke-width="1.5" marker-end="url(#arr-a)"/>
+
+  <!-- Top Spine Nodes -->
+  <!-- CLIENT -->
+  <g>
+    <rect x="24" y="54" width="106" height="88" rx="10" fill="#0b1822" stroke="#2a4a5e" stroke-width="1.4"/>
+    <rect x="61" y="68" width="32" height="22" rx="3" fill="#05080c" stroke="#00D9FF" stroke-width="1.4"/>
+    <line x1="68" y1="94" x2="86" y2="94" stroke="#00D9FF" stroke-width="1.5"/>
+    <text class="mono" x="77" y="114" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">CLIENT</text>
+    <text class="sans" x="77" y="130" fill="#8B98A9" font-size="9.5" text-anchor="middle">HTTPS + JWT</text>
   </g>
-  <a href="#panel-nginx"><g id="node-nginx" class="node-group">
-    <rect class="hl-nginx" x="204" y="76" width="132" height="104" rx="10" fill="none" stroke="#00D9FF" stroke-width="2" opacity="0"/>
-    <rect class="node-box" x="206" y="78" width="128" height="100" rx="8" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.3"/>
-    <g transform="translate(270, 104)"><rect x="-16" y="-16" width="32" height="32" rx="7" fill="#009639"/><path d="M-7,8 V-8 L7,8 V-8" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text class="mono" x="270" y="132" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">NGINX</text>
-    <text class="sans" x="270" y="149" fill="#00D9FF" font-size="10.5" font-weight="600" text-anchor="middle">API Gateway</text>
-    <text class="mono" x="270" y="165" fill="#8B98A9" font-size="9.5" text-anchor="middle">TLS · Rate Limit</text>
-  </g></a>
-  <a href="#panel-auth"><g id="node-auth" class="node-group">
-    <rect class="hl-auth" x="384" y="76" width="132" height="104" rx="10" fill="none" stroke="#00D9FF" stroke-width="2" opacity="0"/>
-    <rect class="node-box" x="386" y="78" width="128" height="100" rx="8" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.3"/>
-    <g transform="translate(450, 104)"><rect x="-16" y="-16" width="32" height="32" rx="7" fill="#1e2430" stroke="#2f3a4d" stroke-width="1"/><polygon points="0,-11 10,-5.5 10,5.5 0,11 -10,5.5 -10,-5.5" fill="none" stroke="#68a063" stroke-width="2"/><text class="mono" x="0" y="3.5" fill="#8cc84b" font-size="9.5" font-weight="700" text-anchor="middle">JS</text></g>
-    <text class="mono" x="450" y="132" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">AUTH</text>
-    <text class="sans" x="450" y="149" fill="#00D9FF" font-size="10.5" font-weight="600" text-anchor="middle">Auth Guard</text>
-    <text class="mono" x="450" y="165" fill="#8B98A9" font-size="9.5" text-anchor="middle">JWT · RBAC</text>
-  </g></a>
-  <a href="#panel-service"><g id="node-service" class="node-group">
-    <rect class="hl-service" x="564" y="76" width="132" height="104" rx="10" fill="none" stroke="#00D9FF" stroke-width="2" opacity="0"/>
-    <rect class="node-box" x="566" y="78" width="128" height="100" rx="8" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.3"/>
-    <g transform="translate(630, 104)"><rect x="-16" y="-16" width="32" height="32" rx="7" fill="#1e2430" stroke="#2f3a4d" stroke-width="1"/><path d="M-9,6 C-9,-5 -2,-11 7,-9 C3,-6 5,-2 9,0 C6,4 8,8 4,10 C-1,11 -6,9 -9,6 Z" fill="#e0234e"/></g>
-    <text class="mono" x="630" y="132" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">SERVICE</text>
-    <text class="sans" x="630" y="149" fill="#00D9FF" font-size="10.5" font-weight="600" text-anchor="middle">NestJS Core</text>
-    <text class="mono" x="630" y="165" fill="#8B98A9" font-size="9.5" text-anchor="middle">Domain Logic</text>
-  </g></a>
-  <a href="#panel-data"><g id="node-data" class="node-group">
-    <rect class="hl-data" x="744" y="76" width="132" height="104" rx="10" fill="none" stroke="#00D9FF" stroke-width="2" opacity="0"/>
-    <rect class="node-box" x="746" y="78" width="128" height="100" rx="8" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.3"/>
-    <g transform="translate(810, 104)"><rect x="-31" y="-15" width="28" height="28" rx="6" fill="#1e2430" stroke="#2f3a4d" stroke-width="1"/><ellipse cx="-17" cy="-4" rx="7" ry="6" fill="none" stroke="#699eca" stroke-width="1.8"/><path d="M-21,2 V7 M-13,2 V7" stroke="#699eca" stroke-width="1.8"/><rect x="3" y="-15" width="28" height="28" rx="6" fill="#1e2430" stroke="#2f3a4d" stroke-width="1"/><polygon points="17,-9 26,-5 17,-1 8,-5" fill="#d82c20"/><polygon points="17,-3 26,1 17,5 8,1" fill="#a41e11"/><polygon points="17,3 26,7 17,11 8,7" fill="#d82c20"/></g>
-    <text class="mono" x="810" y="132" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">DATA</text>
-    <text class="sans" x="810" y="149" fill="#00D9FF" font-size="10.5" font-weight="600" text-anchor="middle">Cache &amp; DB</text>
-    <text class="mono" x="810" y="165" fill="#8B98A9" font-size="9.5" text-anchor="middle">Redis · Postgres</text>
-  </g></a>
-  <a href="#panel-events"><g id="node-events" class="node-group">
-    <rect class="hl-events" x="924" y="76" width="132" height="104" rx="10" fill="none" stroke="#f2cc60" stroke-width="2" opacity="0"/>
-    <rect class="node-box" x="926" y="78" width="128" height="100" rx="8" fill="#0a121a" stroke="#f2cc60" stroke-width="1.3"/>
-    <g transform="translate(990, 104)"><rect x="-16" y="-16" width="32" height="32" rx="7" fill="#b8d8e3"/><circle cx="-5" cy="0" r="3" fill="none" stroke="#0b1219" stroke-width="2"/><circle cx="-5" cy="-8" r="2.5" fill="none" stroke="#0b1219" stroke-width="1.8"/><circle cx="-5" cy="8" r="2.5" fill="none" stroke="#0b1219" stroke-width="1.8"/><circle cx="6" cy="-5" r="2.8" fill="none" stroke="#0b1219" stroke-width="1.8"/><circle cx="6" cy="5" r="2.8" fill="none" stroke="#0b1219" stroke-width="1.8"/><line x1="-5" y1="-5.5" x2="-5" y2="-3" stroke="#0b1219" stroke-width="1.8"/><line x1="-5" y1="3" x2="-5" y2="5.5" stroke="#0b1219" stroke-width="1.8"/><line x1="-2.5" y1="-1.5" x2="3.5" y2="-4" stroke="#0b1219" stroke-width="1.8"/><line x1="-2.5" y1="1.5" x2="3.5" y2="4" stroke="#0b1219" stroke-width="1.8"/></g>
-    <text class="mono" x="990" y="132" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">EVENTS</text>
-    <text class="sans" x="990" y="149" fill="#f2cc60" font-size="10.5" font-weight="600" text-anchor="middle">Kafka Bus</text>
-    <text class="mono" x="990" y="165" fill="#8B98A9" font-size="9.5" text-anchor="middle">Async Consumers</text>
-  </g></a>
-  <!-- Pipeline Connections -->
-  <line x1="154" y1="128" x2="202" y2="128" stroke="#2a4a5e" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
-  <line class="flow-line" x1="154" y1="128" x2="202" y2="128" stroke="#00D9FF" stroke-width="1.4" stroke-opacity="0.7"/>
 
-  <line x1="334" y1="128" x2="382" y2="128" stroke="#2a4a5e" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
-  <line class="flow-line" x1="334" y1="128" x2="382" y2="128" stroke="#00D9FF" stroke-width="1.4" stroke-opacity="0.7"/>
-
-  <line x1="514" y1="128" x2="562" y2="128" stroke="#2a4a5e" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
-  <line class="flow-line" x1="514" y1="128" x2="562" y2="128" stroke="#00D9FF" stroke-width="1.4" stroke-opacity="0.7"/>
-
-  <line x1="694" y1="128" x2="742" y2="128" stroke="#2a4a5e" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
-  <line class="flow-line" x1="694" y1="128" x2="742" y2="128" stroke="#00D9FF" stroke-width="1.4" stroke-opacity="0.7"/>
-
-  <!-- Async Kafka connection -->
-  <path d="M 630 78 L 630 58 L 990 58 L 990 74" fill="none" stroke="#f2cc60" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow-amber)"/>
-  <rect x="758" y="48" width="114" height="18" rx="4" fill="#05080c" stroke="#f2cc60" stroke-width="1"/>
-  <text class="mono" x="815" y="60" fill="#f2cc60" font-size="9.5" font-weight="700" text-anchor="middle">ASYNC · KAFKA</text>
-
-  <!-- Sync 200 OK return path -->
-  <path d="M 630 178 L 630 198 L 90 198 L 90 182" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-green)"/>
-  <rect x="295" y="188" width="150" height="18" rx="4" fill="#05080c" stroke="#3fb950" stroke-width="1"/>
-  <text class="mono" x="370" y="200" fill="#3fb950" font-size="9.5" font-weight="700" text-anchor="middle">200 OK · SYNC RESPONSE</text>
-
-  <!-- Animated Request / Event / Response Packets -->
-  <g class="req-pkt">
-    <circle r="8" fill="#00D9FF" opacity="0.22"/>
-    <circle r="4" fill="#00D9FF"/>
+  <!-- 1. NGINX -->
+  <g>
+    <rect x="212" y="54" width="128" height="88" rx="10" fill="#0b2533" stroke="#00D9FF" stroke-width="1.5"/>
+    <g transform="translate(276, 80)">
+      <rect x="-15" y="-15" width="30" height="30" rx="7" fill="#009639"/>
+      <path d="M-6,7 V-7 L6,7 V-7" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="mono" x="276" y="114" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">1. NGINX</text>
+    <text class="sans" x="276" y="130" fill="#00D9FF" font-size="9.5" text-anchor="middle">API Gateway</text>
   </g>
-  <g class="evt-pkt">
-    <circle r="8" fill="#f2cc60" opacity="0.25"/>
-    <circle r="4" fill="#f2cc60"/>
+
+  <!-- 2. AUTH -->
+  <g>
+    <rect x="402" y="54" width="128" height="88" rx="10" fill="#0b2533" stroke="#00D9FF" stroke-width="1.5"/>
+    <g transform="translate(466, 80)">
+      <rect x="-15" y="-15" width="30" height="30" rx="7" fill="#1e2430" stroke="#2f3a4d"/>
+      <polygon points="0,-10 9,-5 9,5 0,10 -9,5 -9,-5" fill="none" stroke="#68a063" stroke-width="1.8"/>
+      <text class="mono" x="0" y="3.5" fill="#8cc84b" font-size="9" font-weight="700" text-anchor="middle">JS</text>
+    </g>
+    <text class="mono" x="466" y="114" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">2. AUTH</text>
+    <text class="sans" x="466" y="130" fill="#00D9FF" font-size="9.5" text-anchor="middle">JWT &amp; RBAC</text>
   </g>
-  <g class="resp-pkt">
-    <circle r="8" fill="#3fb950" opacity="0.25"/>
-    <circle r="4" fill="#3fb950"/>
+
+  <!-- 3. SERVICE -->
+  <g>
+    <rect x="592" y="54" width="128" height="88" rx="10" fill="#0b2533" stroke="#00D9FF" stroke-width="1.5"/>
+    <g transform="translate(656, 80)">
+      <rect x="-15" y="-15" width="30" height="30" rx="7" fill="#1e2430" stroke="#2f3a4d"/>
+      <path d="M-8,6 C-8,-4 -2,-10 6,-8 C3,-5 5,-2 8,0 C5,4 7,8 3,9 C-1,10 -5,8 -8,6 Z" fill="#e0234e"/>
+    </g>
+    <text class="mono" x="656" y="114" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">3. SERVICE</text>
+    <text class="sans" x="656" y="130" fill="#00D9FF" font-size="9.5" text-anchor="middle">NestJS Core</text>
   </g>
-  <g id="detail-panels">
-    <g id="panel-nginx" class="detail-panel panel-nginx">
-      <rect x="20" y="226" width="1060" height="324" rx="8" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
-      <rect x="20" y="226" width="1060" height="36" rx="8" fill="#0b2533"/>
-      <rect x="20" y="254" width="1060" height="8" fill="#0b2533"/>
-      <text class="mono" x="38" y="248" fill="#00D9FF" font-size="12" font-weight="700">01 · NGINX — API GATEWAY &amp; REVERSE PROXY</text>
-      <text class="mono" x="1060" y="248" fill="#8B98A9" font-size="10.5" text-anchor="end">POST /api/v1/orders · TLS 1.3</text>
-            <rect x="38" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="48" y="313" fill="#00D9FF" font-size="10" font-weight="700">1. INGRESS</text>
-      <text class="sans" x="48" y="331" fill="#e6edf3" font-size="10.5">Receive HTTP</text>      <line x1="180" y1="325" x2="196" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="200" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="210" y="313" fill="#00D9FF" font-size="10" font-weight="700">2. INSPECT</text>
-      <text class="sans" x="210" y="331" fill="#e6edf3" font-size="10.5">Method + Path</text>      <line x1="342" y1="325" x2="358" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="362" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="372" y="313" fill="#00D9FF" font-size="10" font-weight="700">3. ROUTE</text>
-      <text class="sans" x="372" y="331" fill="#e6edf3" font-size="10.5">Match Location</text>      <line x1="504" y1="325" x2="520" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="524" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="534" y="313" fill="#00D9FF" font-size="10" font-weight="700">4. LIMIT</text>
-      <text class="sans" x="534" y="331" fill="#e6edf3" font-size="10.5">Rate Limiter</text>      <line x1="666" y1="325" x2="682" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="686" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="696" y="313" fill="#00D9FF" font-size="10" font-weight="700">5. PROXY</text>
-      <text class="sans" x="696" y="331" fill="#e6edf3" font-size="10.5">Forward Upstream</text>      <line x1="828" y1="325" x2="844" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="848" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="858" y="313" fill="#00D9FF" font-size="10" font-weight="700">6. EGRESS</text>
-      <text class="sans" x="858" y="331" fill="#e6edf3" font-size="10.5">Return Response</text>
-      <rect x="38" y="376" width="610" height="154" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1"/>
-  <rect x="38" y="376" width="610" height="24" rx="6" fill="#0b2533"/>
-  <rect x="38" y="394" width="610" height="6" fill="#0b2533"/>
-  <text class="mono" x="50" y="392" fill="#00D9FF" font-size="10.5" font-weight="700">nginx.conf — Reverse Proxy &amp; Rate Limit</text>
-  <text class="mono" x="50" y="418" fill="#8B98A9" font-size="11" xml:space="preserve">limit_req_zone $binary_remote_addr zone=api:10m rate=20r/s;</text>
-  <text class="mono" x="50" y="434" fill="#00D9FF" font-size="11" xml:space="preserve">location /api/v1/orders {</text>
-  <text class="mono" x="50" y="450" fill="#e6edf3" font-size="11" xml:space="preserve">    limit_req zone=api burst=10 nodelay;</text>
-  <text class="mono" x="50" y="466" fill="#3fb950" font-size="11" xml:space="preserve">    proxy_pass http://order_service;</text>
-  <text class="mono" x="50" y="482" fill="#e6edf3" font-size="11" xml:space="preserve">    proxy_set_header X-Request-Id $request_id;</text>
-  <text class="mono" x="50" y="498" fill="#00D9FF" font-size="11" xml:space="preserve">}</text>
-      <rect x="668" y="376" width="392" height="154" rx="6" fill="#0a121a" stroke="#1c3a4d" stroke-width="1"/>
-      <text class="mono" x="684" y="400" fill="#00D9FF" font-size="11" font-weight="700">EXECUTION &amp; BOUNDARY BEHAVIOR</text>
-      <text class="sans" x="684" y="424" fill="#e6edf3" font-size="11.5">Terminates TLS, enforces per-IP rate limits (429), and routes to upstream.</text>
-      <text class="mono" x="684" y="456" fill="#3fb950" font-size="10.5">● Happy Path: Validated &amp; forwarded downstream</text>
-      <text class="mono" x="684" y="480" fill="#ff5f56" font-size="10.5">● Failure Path: Short-circuits with explicit status</text>
-      <text class="mono" x="684" y="508" fill="#8B98A9" font-size="10">See dedicated component SVG below for full diagram</text>
+
+  <!-- 4. DATA -->
+  <g>
+    <rect x="782" y="54" width="128" height="88" rx="10" fill="#0b2533" stroke="#00D9FF" stroke-width="1.5"/>
+    <g transform="translate(846, 80)">
+      <rect x="-28" y="-14" width="26" height="26" rx="6" fill="#1e2430" stroke="#2f3a4d"/>
+      <ellipse cx="-15" cy="-3" rx="6" ry="5" fill="none" stroke="#699eca" stroke-width="1.6"/>
+      <path d="M-19,2 V6 M-11,2 V6" stroke="#699eca" stroke-width="1.6"/>
+      <rect x="2" y="-14" width="26" height="26" rx="6" fill="#1e2430" stroke="#2f3a4d"/>
+      <polygon points="15,-8 23,-4 15,0 7,-4" fill="#d82c20"/>
+      <polygon points="15,-2 23,2 15,6 7,2" fill="#a41e11"/>
     </g>
-    <g id="panel-auth" class="detail-panel panel-auth">
-      <rect x="20" y="226" width="1060" height="324" rx="8" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
-      <rect x="20" y="226" width="1060" height="36" rx="8" fill="#0b2533"/>
-      <rect x="20" y="254" width="1060" height="8" fill="#0b2533"/>
-      <text class="mono" x="38" y="248" fill="#00D9FF" font-size="12" font-weight="700">02 · AUTH — JWT &amp; RBAC GUARD</text>
-      <text class="mono" x="1060" y="248" fill="#8B98A9" font-size="10.5" text-anchor="end">Bearer Token · Stateless Verification</text>
-            <rect x="38" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="48" y="313" fill="#00D9FF" font-size="10" font-weight="700">1. EXTRACT</text>
-      <text class="sans" x="48" y="331" fill="#e6edf3" font-size="10.5">Bearer Header</text>      <line x1="180" y1="325" x2="196" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="200" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="210" y="313" fill="#00D9FF" font-size="10" font-weight="700">2. VERIFY</text>
-      <text class="sans" x="210" y="331" fill="#e6edf3" font-size="10.5">JWT Signature</text>      <line x1="342" y1="325" x2="358" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="362" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="372" y="313" fill="#00D9FF" font-size="10" font-weight="700">3. EXPIRY</text>
-      <text class="sans" x="372" y="331" fill="#e6edf3" font-size="10.5">Check exp Claim</text>      <line x1="504" y1="325" x2="520" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="524" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="534" y="313" fill="#00D9FF" font-size="10" font-weight="700">4. IDENTITY</text>
-      <text class="sans" x="534" y="331" fill="#e6edf3" font-size="10.5">Attach req.user</text>      <line x1="666" y1="325" x2="682" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="686" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="696" y="313" fill="#00D9FF" font-size="10" font-weight="700">5. RBAC</text>
-      <text class="sans" x="696" y="331" fill="#e6edf3" font-size="10.5">Check Roles</text>      <line x1="828" y1="325" x2="844" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="848" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="858" y="313" fill="#00D9FF" font-size="10" font-weight="700">6. ALLOW</text>
-      <text class="sans" x="858" y="331" fill="#e6edf3" font-size="10.5">Pass to Service</text>
-      <rect x="38" y="376" width="610" height="154" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1"/>
-  <rect x="38" y="376" width="610" height="24" rx="6" fill="#0b2533"/>
-  <rect x="38" y="394" width="610" height="6" fill="#0b2533"/>
-  <text class="mono" x="50" y="392" fill="#00D9FF" font-size="10.5" font-weight="700">jwt-auth.guard.ts — NestJS Authentication Guard</text>
-  <text class="mono" x="50" y="418" fill="#f2cc60" font-size="11" xml:space="preserve">@Injectable()</text>
-  <text class="mono" x="50" y="434" fill="#00D9FF" font-size="11" xml:space="preserve">export class JwtAuthGuard extends AuthGuard(&#x27;jwt&#x27;) {</text>
-  <text class="mono" x="50" y="450" fill="#e6edf3" font-size="11" xml:space="preserve">  canActivate(context: ExecutionContext) {</text>
-  <text class="mono" x="50" y="466" fill="#3fb950" font-size="11" xml:space="preserve">    return super.canActivate(context); // 401 if invalid</text>
-  <text class="mono" x="50" y="482" fill="#e6edf3" font-size="11" xml:space="preserve">  }</text>
-  <text class="mono" x="50" y="498" fill="#00D9FF" font-size="11" xml:space="preserve">}</text>
-      <rect x="668" y="376" width="392" height="154" rx="6" fill="#0a121a" stroke="#1c3a4d" stroke-width="1"/>
-      <text class="mono" x="684" y="400" fill="#00D9FF" font-size="11" font-weight="700">EXECUTION &amp; BOUNDARY BEHAVIOR</text>
-      <text class="sans" x="684" y="424" fill="#e6edf3" font-size="11.5">Authentication proves identity (401); Authorization checks RBAC (403).</text>
-      <text class="mono" x="684" y="456" fill="#3fb950" font-size="10.5">● Happy Path: Validated &amp; forwarded downstream</text>
-      <text class="mono" x="684" y="480" fill="#ff5f56" font-size="10.5">● Failure Path: Short-circuits with explicit status</text>
-      <text class="mono" x="684" y="508" fill="#8B98A9" font-size="10">See dedicated component SVG below for full diagram</text>
-    </g>
-    <g id="panel-service" class="detail-panel panel-service">
-      <rect x="20" y="226" width="1060" height="324" rx="8" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
-      <rect x="20" y="226" width="1060" height="36" rx="8" fill="#0b2533"/>
-      <rect x="20" y="254" width="1060" height="8" fill="#0b2533"/>
-      <text class="mono" x="38" y="248" fill="#00D9FF" font-size="12" font-weight="700">03 · SERVICE — NESTJS BUSINESS LOGIC</text>
-      <text class="mono" x="1060" y="248" fill="#8B98A9" font-size="10.5" text-anchor="end">OrderService · Clean Layering</text>
-            <rect x="38" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="48" y="313" fill="#00D9FF" font-size="10" font-weight="700">1. CTRL</text>
-      <text class="sans" x="48" y="331" fill="#e6edf3" font-size="10.5">Route Handler</text>      <line x1="180" y1="325" x2="196" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="200" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="210" y="313" fill="#00D9FF" font-size="10" font-weight="700">2. DTO</text>
-      <text class="sans" x="210" y="331" fill="#e6edf3" font-size="10.5">Class-Validator</text>      <line x1="342" y1="325" x2="358" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="362" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="372" y="313" fill="#00D9FF" font-size="10" font-weight="700">3. SERVICE</text>
-      <text class="sans" x="372" y="331" fill="#e6edf3" font-size="10.5">Domain Rules</text>      <line x1="504" y1="325" x2="520" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="524" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="534" y="313" fill="#00D9FF" font-size="10" font-weight="700">4. RPC</text>
-      <text class="sans" x="534" y="331" fill="#e6edf3" font-size="10.5">Product Lookup</text>      <line x1="666" y1="325" x2="682" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="686" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="696" y="313" fill="#00D9FF" font-size="10" font-weight="700">5. REPO</text>
-      <text class="sans" x="696" y="331" fill="#e6edf3" font-size="10.5">TypeORM / Prisma</text>      <line x1="828" y1="325" x2="844" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="848" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="858" y="313" fill="#00D9FF" font-size="10" font-weight="700">6. EVENT</text>
-      <text class="sans" x="858" y="331" fill="#e6edf3" font-size="10.5">Emit Domain Evt</text>
-      <rect x="38" y="376" width="610" height="154" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1"/>
-  <rect x="38" y="376" width="610" height="24" rx="6" fill="#0b2533"/>
-  <rect x="38" y="394" width="610" height="6" fill="#0b2533"/>
-  <text class="mono" x="50" y="392" fill="#00D9FF" font-size="10.5" font-weight="700">order.service.ts — Transactional Domain Logic</text>
-  <text class="mono" x="50" y="418" fill="#00D9FF" font-size="11" xml:space="preserve">async createOrder(userId: string, dto: CreateOrderDto) {</text>
-  <text class="mono" x="50" y="434" fill="#e6edf3" font-size="11" xml:space="preserve">  const product = await this.productService.findById(dto.productId);</text>
-  <text class="mono" x="50" y="450" fill="#ff5f56" font-size="11" xml:space="preserve">  if (!product) throw new NotFoundException(&#x27;Product not found&#x27;);</text>
-  <text class="mono" x="50" y="466" fill="#e6edf3" font-size="11" xml:space="preserve">  const order = await this.orderRepository.create({</text>
-  <text class="mono" x="50" y="482" fill="#3fb950" font-size="11" xml:space="preserve">    userId, productId: product.id, quantity: dto.quantity</text>
-  <text class="mono" x="50" y="498" fill="#e6edf3" font-size="11" xml:space="preserve">  });</text>
-      <rect x="668" y="376" width="392" height="154" rx="6" fill="#0a121a" stroke="#1c3a4d" stroke-width="1"/>
-      <text class="mono" x="684" y="400" fill="#00D9FF" font-size="11" font-weight="700">EXECUTION &amp; BOUNDARY BEHAVIOR</text>
-      <text class="sans" x="684" y="424" fill="#e6edf3" font-size="11.5">Validates DTOs, enforces domain invariants, and coordinates persistence.</text>
-      <text class="mono" x="684" y="456" fill="#3fb950" font-size="10.5">● Happy Path: Validated &amp; forwarded downstream</text>
-      <text class="mono" x="684" y="480" fill="#ff5f56" font-size="10.5">● Failure Path: Short-circuits with explicit status</text>
-      <text class="mono" x="684" y="508" fill="#8B98A9" font-size="10">See dedicated component SVG below for full diagram</text>
-    </g>
-    <g id="panel-data" class="detail-panel panel-data">
-      <rect x="20" y="226" width="1060" height="324" rx="8" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
-      <rect x="20" y="226" width="1060" height="36" rx="8" fill="#0b2533"/>
-      <rect x="20" y="254" width="1060" height="8" fill="#0b2533"/>
-      <text class="mono" x="38" y="248" fill="#00D9FF" font-size="12" font-weight="700">04 · DATA — REDIS CACHE &amp; POSTGRESQL</text>
-      <text class="mono" x="1060" y="248" fill="#8B98A9" font-size="10.5" text-anchor="end">Cache-Aside Pattern · TTL 300s</text>
-            <rect x="38" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="48" y="313" fill="#00D9FF" font-size="10" font-weight="700">1. QUERY</text>
-      <text class="sans" x="48" y="331" fill="#e6edf3" font-size="10.5">getProduct(id)</text>      <line x1="180" y1="325" x2="196" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="200" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="210" y="313" fill="#00D9FF" font-size="10" font-weight="700">2. REDIS</text>
-      <text class="sans" x="210" y="331" fill="#e6edf3" font-size="10.5">GET product:id</text>      <line x1="342" y1="325" x2="358" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="362" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="372" y="313" fill="#00D9FF" font-size="10" font-weight="700">3. HIT</text>
-      <text class="sans" x="372" y="331" fill="#e6edf3" font-size="10.5">Return JSON ~1ms</text>      <line x1="504" y1="325" x2="520" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="524" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="534" y="313" fill="#00D9FF" font-size="10" font-weight="700">4. MISS</text>
-      <text class="sans" x="534" y="331" fill="#e6edf3" font-size="10.5">Query Postgres</text>      <line x1="666" y1="325" x2="682" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="686" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="696" y="313" fill="#00D9FF" font-size="10" font-weight="700">5. POPULATE</text>
-      <text class="sans" x="696" y="331" fill="#e6edf3" font-size="10.5">SET EX 300</text>      <line x1="828" y1="325" x2="844" y2="325" stroke="#00D9FF" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="848" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="858" y="313" fill="#00D9FF" font-size="10" font-weight="700">6. RETURN</text>
-      <text class="sans" x="858" y="331" fill="#e6edf3" font-size="10.5">Hydrated Entity</text>
-      <rect x="38" y="376" width="610" height="154" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1"/>
-  <rect x="38" y="376" width="610" height="24" rx="6" fill="#0b2533"/>
-  <rect x="38" y="394" width="610" height="6" fill="#0b2533"/>
-  <text class="mono" x="50" y="392" fill="#00D9FF" font-size="10.5" font-weight="700">product.repository.ts — Cache-Aside Implementation</text>
-  <text class="mono" x="50" y="418" fill="#8B98A9" font-size="11" xml:space="preserve">const key = `product:${id}`;</text>
-  <text class="mono" x="50" y="434" fill="#00D9FF" font-size="11" xml:space="preserve">const cached = await this.redis.get(key);</text>
-  <text class="mono" x="50" y="450" fill="#3fb950" font-size="11" xml:space="preserve">if (cached) return JSON.parse(cached); // CACHE HIT</text>
-  <text class="mono" x="50" y="466" fill="#f2cc60" font-size="11" xml:space="preserve">const product = await this.repository.findOne({ where: { id } });</text>
-  <text class="mono" x="50" y="482" fill="#e6edf3" font-size="11" xml:space="preserve">if (product) await this.redis.set(key, JSON.stringify(product), &#x27;EX&#x27;, 300);</text>
-  <text class="mono" x="50" y="498" fill="#00D9FF" font-size="11" xml:space="preserve">return product;</text>
-      <rect x="668" y="376" width="392" height="154" rx="6" fill="#0a121a" stroke="#1c3a4d" stroke-width="1"/>
-      <text class="mono" x="684" y="400" fill="#00D9FF" font-size="11" font-weight="700">EXECUTION &amp; BOUNDARY BEHAVIOR</text>
-      <text class="sans" x="684" y="424" fill="#e6edf3" font-size="11.5">Serves hot reads from Redis in ~1ms; falls back to PostgreSQL on miss.</text>
-      <text class="mono" x="684" y="456" fill="#3fb950" font-size="10.5">● Happy Path: Validated &amp; forwarded downstream</text>
-      <text class="mono" x="684" y="480" fill="#ff5f56" font-size="10.5">● Failure Path: Short-circuits with explicit status</text>
-      <text class="mono" x="684" y="508" fill="#8B98A9" font-size="10">See dedicated component SVG below for full diagram</text>
-    </g>
-    <g id="panel-events" class="detail-panel panel-events">
-      <rect x="20" y="226" width="1060" height="324" rx="8" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
-      <rect x="20" y="226" width="1060" height="36" rx="8" fill="#0b2533"/>
-      <rect x="20" y="254" width="1060" height="8" fill="#0b2533"/>
-      <text class="mono" x="38" y="248" fill="#f2cc60" font-size="12" font-weight="700">05 · EVENTS — APACHE KAFKA ASYNC BUS</text>
-      <text class="mono" x="1060" y="248" fill="#8B98A9" font-size="10.5" text-anchor="end">Topic: order.created · 3 Partitions</text>
-            <rect x="38" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="48" y="313" fill="#f2cc60" font-size="10" font-weight="700">1. EMIT</text>
-      <text class="sans" x="48" y="331" fill="#e6edf3" font-size="10.5">order.created</text>      <line x1="180" y1="325" x2="196" y2="325" stroke="#f2cc60" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="200" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="210" y="313" fill="#f2cc60" font-size="10" font-weight="700">2. BROKER</text>
-      <text class="sans" x="210" y="331" fill="#e6edf3" font-size="10.5">Kafka Append</text>      <line x1="342" y1="325" x2="358" y2="325" stroke="#f2cc60" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="362" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="372" y="313" fill="#f2cc60" font-size="10" font-weight="700">3. PART</text>
-      <text class="sans" x="372" y="331" fill="#e6edf3" font-size="10.5">Partition Key</text>      <line x1="504" y1="325" x2="520" y2="325" stroke="#f2cc60" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="524" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="534" y="313" fill="#f2cc60" font-size="10" font-weight="700">4. NOTIFY</text>
-      <text class="sans" x="534" y="331" fill="#e6edf3" font-size="10.5">Email / Push</text>      <line x1="666" y1="325" x2="682" y2="325" stroke="#f2cc60" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="686" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="696" y="313" fill="#f2cc60" font-size="10" font-weight="700">5. PAY</text>
-      <text class="sans" x="696" y="331" fill="#e6edf3" font-size="10.5">Charge Intent</text>      <line x1="828" y1="325" x2="844" y2="325" stroke="#f2cc60" stroke-width="1.4" marker-end="url(#arrow-cyan)"/>      <rect x="848" y="294" width="142" height="62" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1.2"/>
-      <text class="mono" x="858" y="313" fill="#f2cc60" font-size="10" font-weight="700">6. ANALYTICS</text>
-      <text class="sans" x="858" y="331" fill="#e6edf3" font-size="10.5">Metrics Stream</text>
-      <rect x="38" y="376" width="610" height="154" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1"/>
-  <rect x="38" y="376" width="610" height="24" rx="6" fill="#0b2533"/>
-  <rect x="38" y="394" width="610" height="6" fill="#0b2533"/>
-  <text class="mono" x="50" y="392" fill="#00D9FF" font-size="10.5" font-weight="700">order.events.ts — Producer &amp; Independent Consumer</text>
-  <text class="mono" x="50" y="418" fill="#8B98A9" font-size="11" xml:space="preserve">// Producer (non-blocking after DB commit)</text>
-  <text class="mono" x="50" y="434" fill="#f2cc60" font-size="11" xml:space="preserve">await kafka.emit(&#x27;order.created&#x27;, { orderId: order.id, userId });</text>
-  <text class="mono" x="50" y="450" fill="#e6edf3" font-size="11" xml:space="preserve"></text>
-  <text class="mono" x="50" y="466" fill="#00D9FF" font-size="11" xml:space="preserve">@EventPattern(&#x27;order.created&#x27;)</text>
-  <text class="mono" x="50" y="482" fill="#e6edf3" font-size="11" xml:space="preserve">async handleOrderCreated(data: OrderCreatedEvent) {</text>
-  <text class="mono" x="50" y="498" fill="#3fb950" font-size="11" xml:space="preserve">  await this.notificationService.sendOrderConfirmation(data);</text>
-      <rect x="668" y="376" width="392" height="154" rx="6" fill="#0a121a" stroke="#1c3a4d" stroke-width="1"/>
-      <text class="mono" x="684" y="400" fill="#f2cc60" font-size="11" font-weight="700">EXECUTION &amp; BOUNDARY BEHAVIOR</text>
-      <text class="sans" x="684" y="424" fill="#e6edf3" font-size="11.5">HTTP 200 OK returns immediately; Kafka consumers process asynchronously.</text>
-      <text class="mono" x="684" y="456" fill="#3fb950" font-size="10.5">● Happy Path: Validated &amp; forwarded downstream</text>
-      <text class="mono" x="684" y="480" fill="#ff5f56" font-size="10.5">● Failure Path: Short-circuits with explicit status</text>
-      <text class="mono" x="684" y="508" fill="#8B98A9" font-size="10">See dedicated component SVG below for full diagram</text>
-    </g>
+    <text class="mono" x="846" y="114" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">4. DATA</text>
+    <text class="sans" x="846" y="130" fill="#00D9FF" font-size="9.5" text-anchor="middle">Redis + Postgres</text>
   </g>
-  <!-- Footer Progress & Controls Legend -->
-  <rect x="20" y="564" width="1060" height="4" rx="2" fill="#0b2533"/>
-  <rect class="prog-fill" x="20" y="564" width="180" height="4" rx="2" fill="#00D9FF"/>
-  <text class="mono" x="20" y="592" fill="#00D9FF" font-size="10.5">▶ AUTO-CYCLE (25s):  ① NGINX  →  ② AUTH  →  ③ SERVICE  →  ④ DATA  →  ⑤ EVENTS</text>
-  <text class="mono" x="1080" y="592" fill="#8B98A9" font-size="10" text-anchor="end">Pure SVG + CSS Keyframes · Zero JS · Expand sections below in README for full views</text>
+
+  <!-- 5. EVENTS -->
+  <g>
+    <rect x="980" y="54" width="156" height="88" rx="10" fill="#141612" stroke="#f2cc60" stroke-width="1.5"/>
+    <g transform="translate(1058, 80)">
+      <rect x="-15" y="-15" width="30" height="30" rx="7" fill="#b8d8e3"/>
+      <circle cx="-4" cy="0" r="2.8" fill="none" stroke="#0b1219" stroke-width="1.8"/>
+      <circle cx="-4" cy="-7" r="2.2" fill="none" stroke="#0b1219" stroke-width="1.6"/>
+      <circle cx="-4" cy="7" r="2.2" fill="none" stroke="#0b1219" stroke-width="1.6"/>
+      <circle cx="5" cy="-4.5" r="2.5" fill="none" stroke="#0b1219" stroke-width="1.6"/>
+      <circle cx="5" cy="4.5" r="2.5" fill="none" stroke="#0b1219" stroke-width="1.6"/>
+      <line x1="-2" y1="-1" x2="3" y2="-3.5" stroke="#0b1219" stroke-width="1.6"/>
+      <line x1="-2" y1="1" x2="3" y2="3.5" stroke="#0b1219" stroke-width="1.6"/>
+    </g>
+    <text class="mono" x="1058" y="114" fill="#f2cc60" font-size="11" font-weight="700" text-anchor="middle">5. EVENTS</text>
+    <text class="sans" x="1058" y="130" fill="#8B98A9" font-size="9.5" text-anchor="middle">Apache Kafka</text>
+  </g>
+
+  <!-- Animated Packets -->
+  <circle class="sync-pkt" cx="0" cy="0" r="5" fill="#00D9FF"/>
+  <circle class="resp-pkt" cx="0" cy="0" r="4.5" fill="#3fb950"/>
+  <circle class="async-pkt" cx="0" cy="0" r="4.5" fill="#f2cc60"/>
+
+  <!-- Vertical Connectors from Spine to 5 Detailed Process Columns -->
+  <line x1="276" y1="142" x2="126" y2="206" stroke="#1c3a4d" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="466" y1="142" x2="352" y2="206" stroke="#1c3a4d" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="656" y1="142" x2="578" y2="206" stroke="#1c3a4d" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="846" y1="142" x2="804" y2="206" stroke="#1c3a4d" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="1058" y1="142" x2="1030" y2="206" stroke="#2c2614" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- ==================== 5 UNIFIED PROCESS COLUMNS ==================== -->
+
+  <!-- COLUMN 1: NGINX -->
+  <g class="col-wrap">
+    <rect class="col-card" x="24" y="206" width="204" height="530" rx="10" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
+    <rect x="24" y="206" width="204" height="36" rx="10" fill="#0b2533"/>
+    <text class="mono" x="126" y="228" fill="#00D9FF" font-size="11" font-weight="700" text-anchor="middle">01 · GATEWAY</text>
+
+    <rect x="40" y="258" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="126" y="277" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">1. HTTPS Ingress</text>
+    <text class="sans" x="126" y="293" fill="#8B98A9" font-size="9" text-anchor="middle">TLS 1.3 Termination</text>
+    <line x1="126" y1="302" x2="126" y2="318" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="40" y="320" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="126" y="339" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">2. Inspect Request</text>
+    <text class="mono" x="126" y="355" fill="#00D9FF" font-size="9" text-anchor="middle">POST /api/v1/orders</text>
+    <line x1="126" y1="364" x2="126" y2="380" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="40" y="382" width="172" height="44" rx="6" fill="#0b1822" stroke="#00D9FF"/>
+    <text class="mono" x="126" y="401" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">3. Match Route</text>
+    <text class="mono" x="126" y="417" fill="#8B98A9" font-size="8.5" text-anchor="middle">proxy_pass order_service</text>
+    <line x1="126" y1="426" x2="126" y2="442" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="40" y="444" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="126" y="463" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">4. Rate Limiting</text>
+    <text class="sans" x="126" y="479" fill="#3fb950" font-size="9" text-anchor="middle">Token Bucket Check</text>
+    <line x1="126" y1="488" x2="126" y2="504" stroke="#3fb950" stroke-width="1.3" marker-end="url(#arr-g)"/>
+
+    <rect x="40" y="506" width="172" height="44" rx="6" fill="#081a12" stroke="#3fb950"/>
+    <text class="mono" x="126" y="525" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle">5. Reverse Proxy</text>
+    <text class="sans" x="126" y="541" fill="#8B98A9" font-size="9" text-anchor="middle">Forward → Auth Guard</text>
+
+    <!-- Failure Paths -->
+    <rect x="40" y="572" width="172" height="66" rx="6" fill="#180d11" stroke="#ff5f56"/>
+    <text class="mono" x="126" y="592" fill="#ff5f56" font-size="9.5" font-weight="700" text-anchor="middle">REJECTED AT EDGE</text>
+    <text class="mono" x="126" y="610" fill="#e6edf3" font-size="9" text-anchor="middle">404 Unmatched Route</text>
+    <text class="mono" x="126" y="626" fill="#f2cc60" font-size="9" text-anchor="middle">429 Rate Limit Hit</text>
+
+    <text class="sans" x="126" y="670" fill="#8B98A9" font-size="9.5" text-anchor="middle">Offloads TLS &amp; shields</text>
+    <text class="sans" x="126" y="686" fill="#8B98A9" font-size="9.5" text-anchor="middle">upstream Node.js pods</text>
+    <text class="mono" x="126" y="714" fill="#00D9FF" font-size="8.5" text-anchor="middle">nginx.conf · limit_req</text>
+  </g>
+
+  <!-- COLUMN 2: AUTH -->
+  <g class="col-wrap">
+    <rect class="col-card" x="250" y="206" width="204" height="530" rx="10" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
+    <rect x="250" y="206" width="204" height="36" rx="10" fill="#0b2533"/>
+    <text class="mono" x="352" y="228" fill="#00D9FF" font-size="11" font-weight="700" text-anchor="middle">02 · AUTH &amp; RBAC</text>
+
+    <rect x="266" y="258" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="352" y="277" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">1. Extract JWT</text>
+    <text class="sans" x="352" y="293" fill="#8B98A9" font-size="9" text-anchor="middle">Authorization: Bearer</text>
+    <line x1="352" y1="302" x2="352" y2="318" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="266" y="320" width="172" height="44" rx="6" fill="#0b1822" stroke="#00D9FF"/>
+    <text class="mono" x="352" y="339" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">2. Verify Signature</text>
+    <text class="mono" x="352" y="355" fill="#00D9FF" font-size="9" text-anchor="middle">RS256 + Check exp</text>
+    <line x1="352" y1="364" x2="352" y2="380" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="266" y="382" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="352" y="401" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">3. Identity Set</text>
+    <text class="mono" x="352" y="417" fill="#3fb950" font-size="9" text-anchor="middle">req.user = payload</text>
+    <line x1="352" y1="426" x2="352" y2="442" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="266" y="444" width="172" height="44" rx="6" fill="#0b1822" stroke="#00D9FF"/>
+    <text class="mono" x="352" y="463" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">4. RBAC Check</text>
+    <text class="sans" x="352" y="479" fill="#8B98A9" font-size="9" text-anchor="middle">Roles &amp; Permissions</text>
+    <line x1="352" y1="488" x2="352" y2="504" stroke="#3fb950" stroke-width="1.3" marker-end="url(#arr-g)"/>
+
+    <rect x="266" y="506" width="172" height="44" rx="6" fill="#081a12" stroke="#3fb950"/>
+    <text class="mono" x="352" y="525" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle">5. Access Granted</text>
+    <text class="sans" x="352" y="541" fill="#8B98A9" font-size="9" text-anchor="middle">Proceed → Controller</text>
+
+    <!-- Failure Paths -->
+    <rect x="266" y="572" width="172" height="66" rx="6" fill="#180d11" stroke="#ff5f56"/>
+    <text class="mono" x="352" y="592" fill="#ff5f56" font-size="9.5" font-weight="700" text-anchor="middle">AUTH FAILURE</text>
+    <text class="mono" x="352" y="610" fill="#e6edf3" font-size="9" text-anchor="middle">401 Invalid / Expired</text>
+    <text class="mono" x="352" y="626" fill="#f2cc60" font-size="9" text-anchor="middle">403 Missing Role</text>
+
+    <text class="sans" x="352" y="670" fill="#8B98A9" font-size="9.5" text-anchor="middle">AuthN = Identity</text>
+    <text class="sans" x="352" y="686" fill="#8B98A9" font-size="9.5" text-anchor="middle">AuthZ = Permissions</text>
+    <text class="mono" x="352" y="714" fill="#00D9FF" font-size="8.5" text-anchor="middle">JwtAuthGuard · RBAC</text>
+  </g>
+
+  <!-- COLUMN 3: SERVICE -->
+  <g class="col-wrap">
+    <rect class="col-card" x="476" y="206" width="204" height="530" rx="10" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
+    <rect x="476" y="206" width="204" height="36" rx="10" fill="#0b2533"/>
+    <text class="mono" x="578" y="228" fill="#00D9FF" font-size="11" font-weight="700" text-anchor="middle">03 · NESTJS CORE</text>
+
+    <rect x="492" y="258" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="578" y="277" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">1. Controller</text>
+    <text class="mono" x="578" y="293" fill="#00D9FF" font-size="9" text-anchor="middle">@Post('orders')</text>
+    <line x1="578" y1="302" x2="578" y2="318" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="492" y="320" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="578" y="339" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">2. DTO Validation</text>
+    <text class="sans" x="578" y="355" fill="#8B98A9" font-size="9" text-anchor="middle">CreateOrderDto Pipe</text>
+    <line x1="578" y1="364" x2="578" y2="380" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="492" y="382" width="172" height="44" rx="6" fill="#0b1822" stroke="#00D9FF"/>
+    <text class="mono" x="578" y="401" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">3. Service Layer</text>
+    <text class="mono" x="578" y="417" fill="#8B98A9" font-size="8.5" text-anchor="middle">productService.findById</text>
+    <line x1="578" y1="426" x2="578" y2="442" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="492" y="444" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="578" y="463" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">4. Business Rules</text>
+    <text class="sans" x="578" y="479" fill="#8B98A9" font-size="9" text-anchor="middle">Verify stock &amp; throw 404</text>
+    <line x1="578" y1="488" x2="578" y2="504" stroke="#3fb950" stroke-width="1.3" marker-end="url(#arr-g)"/>
+
+    <rect x="492" y="506" width="172" height="44" rx="6" fill="#081a12" stroke="#3fb950"/>
+    <text class="mono" x="578" y="525" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle">5. Repository</text>
+    <text class="mono" x="578" y="541" fill="#8B98A9" font-size="8.5" text-anchor="middle">orderRepository.create</text>
+
+    <!-- Outputs -->
+    <rect x="492" y="572" width="172" height="66" rx="6" fill="#0b1822" stroke="#3fb950"/>
+    <text class="mono" x="578" y="592" fill="#3fb950" font-size="9.5" font-weight="700" text-anchor="middle">DOMAIN OUTPUTS</text>
+    <text class="sans" x="578" y="610" fill="#e6edf3" font-size="9" text-anchor="middle">✔ Return 201 Created</text>
+    <text class="mono" x="578" y="626" fill="#f2cc60" font-size="9" text-anchor="middle">⚡ Emit order.created</text>
+
+    <text class="sans" x="578" y="670" fill="#8B98A9" font-size="9.5" text-anchor="middle">Clean separation of</text>
+    <text class="sans" x="578" y="686" fill="#8B98A9" font-size="9.5" text-anchor="middle">transport, domain &amp; DB</text>
+    <text class="mono" x="578" y="714" fill="#00D9FF" font-size="8.5" text-anchor="middle">OrderService · NestJS</text>
+  </g>
+
+  <!-- COLUMN 4: DATA -->
+  <g class="col-wrap">
+    <rect class="col-card" x="702" y="206" width="204" height="530" rx="10" fill="#070d13" stroke="#1c3a4d" stroke-width="1.3"/>
+    <rect x="702" y="206" width="204" height="36" rx="10" fill="#0b2533"/>
+    <text class="mono" x="804" y="228" fill="#00D9FF" font-size="11" font-weight="700" text-anchor="middle">04 · CACHE &amp; DB</text>
+
+    <rect x="718" y="258" width="172" height="44" rx="6" fill="#0b1822" stroke="#1c3a4d"/>
+    <text class="mono" x="804" y="277" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">1. Data Request</text>
+    <text class="mono" x="804" y="293" fill="#00D9FF" font-size="9" text-anchor="middle">getProduct(id)</text>
+    <line x1="804" y1="302" x2="804" y2="318" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="718" y="320" width="172" height="44" rx="6" fill="#0b1822" stroke="#00D9FF"/>
+    <text class="mono" x="804" y="339" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">2. Redis Lookup</text>
+    <text class="mono" x="804" y="355" fill="#00D9FF" font-size="9" text-anchor="middle">GET product:{id}</text>
+    <line x1="804" y1="364" x2="804" y2="380" stroke="#3fb950" stroke-width="1.3" marker-end="url(#arr-g)"/>
+
+    <!-- Hit -->
+    <rect x="718" y="382" width="172" height="44" rx="6" fill="#081a12" stroke="#3fb950"/>
+    <text class="mono" x="804" y="401" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle">CACHE HIT (&lt;2ms)</text>
+    <text class="sans" x="804" y="417" fill="#e6edf3" font-size="9" text-anchor="middle">Return Cached JSON</text>
+    <line x1="804" y1="426" x2="804" y2="442" stroke="#f2cc60" stroke-width="1.3" marker-end="url(#arr-a)"/>
+
+    <!-- Miss -->
+    <rect x="718" y="444" width="172" height="44" rx="6" fill="#18140b" stroke="#f2cc60"/>
+    <text class="mono" x="804" y="463" fill="#f2cc60" font-size="10" font-weight="700" text-anchor="middle">CACHE MISS → SQL</text>
+    <text class="sans" x="804" y="479" fill="#e6edf3" font-size="9" text-anchor="middle">Query PostgreSQL</text>
+    <line x1="804" y1="488" x2="804" y2="504" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <rect x="718" y="506" width="172" height="44" rx="6" fill="#0b1822" stroke="#00D9FF"/>
+    <text class="mono" x="804" y="525" fill="#00D9FF" font-size="10" font-weight="700" text-anchor="middle">Populate Redis</text>
+    <text class="mono" x="804" y="541" fill="#8B98A9" font-size="9" text-anchor="middle">SETEX 300s &amp; Return</text>
+
+    <!-- Invalidation -->
+    <rect x="718" y="572" width="172" height="66" rx="6" fill="#0b1822" stroke="#2a4a5e"/>
+    <text class="mono" x="804" y="592" fill="#00D9FF" font-size="9.5" font-weight="700" text-anchor="middle">CONSISTENCY</text>
+    <text class="sans" x="804" y="610" fill="#e6edf3" font-size="9" text-anchor="middle">TTL: 300s auto-evict</text>
+    <text class="sans" x="804" y="626" fill="#8B98A9" font-size="9" text-anchor="middle">DEL key on UPDATE</text>
+
+    <text class="sans" x="804" y="670" fill="#8B98A9" font-size="9.5" text-anchor="middle">Cache-aside reads +</text>
+    <text class="sans" x="804" y="686" fill="#8B98A9" font-size="9.5" text-anchor="middle">ACID Postgres writes</text>
+    <text class="mono" x="804" y="714" fill="#00D9FF" font-size="8.5" text-anchor="middle">Redis · PostgreSQL</text>
+  </g>
+
+  <!-- COLUMN 5: EVENTS -->
+  <g class="col-wrap">
+    <rect class="col-card" x="928" y="206" width="208" height="530" rx="10" fill="#070d13" stroke="#2c2614" stroke-width="1.3"/>
+    <rect x="928" y="206" width="208" height="36" rx="10" fill="#18140b"/>
+    <text class="mono" x="1032" y="228" fill="#f2cc60" font-size="11" font-weight="700" text-anchor="middle">05 · KAFKA EVENTS</text>
+
+    <rect x="944" y="258" width="176" height="44" rx="6" fill="#0b1822" stroke="#f2cc60"/>
+    <text class="mono" x="1032" y="277" fill="#f2cc60" font-size="10" font-weight="700" text-anchor="middle">1. Event Producer</text>
+    <text class="mono" x="1032" y="293" fill="#8B98A9" font-size="8.5" text-anchor="middle">emit('order.created')</text>
+    <line x1="1032" y1="302" x2="1032" y2="318" stroke="#f2cc60" stroke-width="1.3" marker-end="url(#arr-a)"/>
+
+    <rect x="944" y="320" width="176" height="44" rx="6" fill="#18140b" stroke="#f2cc60"/>
+    <text class="mono" x="1032" y="339" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">2. Broker Partitions</text>
+    <text class="mono" x="1032" y="355" fill="#f2cc60" font-size="8.5" text-anchor="middle">Topic: [P0, P1, P2]</text>
+    <line x1="1032" y1="364" x2="1032" y2="380" stroke="#00D9FF" stroke-width="1.3" marker-end="url(#arr-c)"/>
+
+    <!-- 3 Consumers -->
+    <rect x="944" y="382" width="176" height="36" rx="5" fill="#0b2533" stroke="#00D9FF"/>
+    <text class="sans" x="1032" y="404" fill="#e6edf3" font-size="9.5" font-weight="600" text-anchor="middle">Notification Service</text>
+
+    <rect x="944" y="426" width="176" height="36" rx="5" fill="#0b2533" stroke="#00D9FF"/>
+    <text class="sans" x="1032" y="448" fill="#e6edf3" font-size="9.5" font-weight="600" text-anchor="middle">Payment Service</text>
+
+    <rect x="944" y="470" width="176" height="36" rx="5" fill="#0b2533" stroke="#00D9FF"/>
+    <text class="sans" x="1032" y="492" fill="#e6edf3" font-size="9.5" font-weight="600" text-anchor="middle">Analytics Service</text>
+
+    <line x1="1032" y1="506" x2="1032" y2="524" stroke="#ff5f56" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-r)"/>
+
+    <rect x="944" y="526" width="176" height="44" rx="6" fill="#180d11" stroke="#ff5f56"/>
+    <text class="mono" x="1032" y="545" fill="#ff5f56" font-size="10" font-weight="700" text-anchor="middle">Retry → DLQ</text>
+    <text class="mono" x="1032" y="561" fill="#8B98A9" font-size="8.5" text-anchor="middle">order.created.dlq</text>
+
+    <rect x="944" y="586" width="176" height="52" rx="6" fill="#0b1822" stroke="#2c2614"/>
+    <text class="mono" x="1032" y="606" fill="#f2cc60" font-size="9.5" font-weight="700" text-anchor="middle">NON-BLOCKING</text>
+    <text class="sans" x="1032" y="624" fill="#8B98A9" font-size="9" text-anchor="middle">Runs after 201 Created</text>
+
+    <text class="sans" x="1032" y="670" fill="#8B98A9" font-size="9.5" text-anchor="middle">Independent consumer</text>
+    <text class="sans" x="1032" y="686" fill="#8B98A9" font-size="9.5" text-anchor="middle">groups scale async</text>
+    <text class="mono" x="1032" y="714" fill="#f2cc60" font-size="8.5" text-anchor="middle">@EventPattern · Kafka</text>
+  </g>
 </svg>

@@ -66,79 +66,13 @@
 <!-- ═══════════════ HOW I BUILD ═══════════════ -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%E2%9A%A1%20How%20I%20Build%20Systems&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="How I Build Systems" />
 
-<div align="center">
-
-| ① GATEWAY | ② AUTH | ③ SERVICE | ④ DATA | ⑤ EVENTS |
-|:---:|:---:|:---:|:---:|:---:|
-| <a href="#inspect-nginx"><img src="https://skillicons.dev/icons?i=nginx&theme=dark" width="56" alt="nginx" /></a> | <a href="#inspect-auth"><img src="https://skillicons.dev/icons?i=nodejs&theme=dark" width="56" alt="nodejs" /></a> | <a href="#inspect-service"><img src="https://skillicons.dev/icons?i=nestjs&theme=dark" width="56" alt="nestjs" /></a> | <a href="#inspect-data"><img src="https://skillicons.dev/icons?i=postgres,redis&theme=dark" width="112" alt="postgres,redis" /></a> | <a href="#inspect-events"><img src="https://skillicons.dev/icons?i=kafka&theme=dark" width="56" alt="kafka" /></a> |
-| <sub>Nginx · TLS<br>Rate limiting</sub> | <sub>JWT · OAuth2<br>RBAC</sub> | <sub>NestJS<br>Microservices</sub> | <sub>PostgreSQL<br>Redis cache</sub> | <sub>Kafka<br>Async workers</sub> |
-
-</div>
-
 <p align="center">
   <img
     src="./assets/architecture-overview.svg"
     width="100%"
-    alt="Interactive Backend Architecture Visualization"
+    alt="Unified Backend Architecture Visualization"
   />
 </p>
-
-<details id="inspect-nginx">
-<summary><img src="https://img.shields.io/badge/%E2%91%A0%20NGINX-API%20Gateway%20%C2%B7%20Routing%20%C2%B7%20Rate%20Limit-0b2533?style=for-the-badge&logo=nginx&logoColor=00D9FF&labelColor=05080c" alt="Inspect NGINX" /></summary>
-<br>
-<p align="center">
-  <img src="./assets/components/nginx.svg" width="100%" alt="NGINX API Gateway Architecture" />
-</p>
-</details>
-
-<details id="inspect-auth">
-<summary><img src="https://img.shields.io/badge/%E2%91%A1%20AUTH-JWT%20%C2%B7%20Guard%20%C2%B7%20RBAC-0b2533?style=for-the-badge&logo=jsonwebtokens&logoColor=00D9FF&labelColor=05080c" alt="Inspect AUTH" /></summary>
-<br>
-<p align="center">
-  <img src="./assets/components/auth.svg" width="100%" alt="Authentication and RBAC Architecture" />
-</p>
-</details>
-
-<details id="inspect-service">
-<summary><img src="https://img.shields.io/badge/%E2%91%A2%20SERVICE-NestJS%20%C2%B7%20DTO%20%C2%B7%20Business%20Rules-0b2533?style=for-the-badge&logo=nestjs&logoColor=00D9FF&labelColor=05080c" alt="Inspect SERVICE" /></summary>
-<br>
-<p align="center">
-  <img src="./assets/components/service.svg" width="100%" alt="NestJS Service Layer Architecture" />
-</p>
-</details>
-
-<details id="inspect-data">
-<summary><img src="https://img.shields.io/badge/%E2%91%A3%20DATA-Redis%20Cache--Aside%20%C2%B7%20PostgreSQL-0b2533?style=for-the-badge&logo=postgresql&logoColor=00D9FF&labelColor=05080c" alt="Inspect DATA" /></summary>
-<br>
-<p align="center">
-  <img src="./assets/components/data.svg" width="100%" alt="Redis and PostgreSQL Data Layer Architecture" />
-</p>
-</details>
-
-<details id="inspect-events">
-<summary><img src="https://img.shields.io/badge/%E2%91%A4%20EVENTS-Apache%20Kafka%20%C2%B7%20Consumers%20%C2%B7%20DLQ-0b2533?style=for-the-badge&logo=apachekafka&logoColor=00D9FF&labelColor=05080c" alt="Inspect EVENTS" /></summary>
-<br>
-<p align="center">
-  <img src="./assets/components/events.svg" width="100%" alt="Apache Kafka Event-Driven Architecture" />
-</p>
-</details>
-
-<details>
-<summary><img src="https://img.shields.io/badge/%E2%96%B6%20REQUEST%20LIFECYCLE-End--to--End%2011--Step%20Trace-00D9FF?style=for-the-badge&labelColor=05080c" alt="Inspect Request Lifecycle" /></summary>
-<br>
-<p align="center">
-  <img src="./assets/workflows/request-lifecycle.svg" width="100%" alt="Complete End-to-End Request Lifecycle" />
-</p>
-<p align="center">
-  <img src="./assets/workflows/authentication-flow.svg" width="100%" alt="Authentication Workflow" />
-</p>
-<p align="center">
-  <img src="./assets/workflows/cache-flow.svg" width="100%" alt="Cache-Aside Workflow" />
-</p>
-<p align="center">
-  <img src="./assets/workflows/kafka-event-flow.svg" width="100%" alt="Kafka Event Workflow" />
-</p>
-</details>
 
 <br>
 
