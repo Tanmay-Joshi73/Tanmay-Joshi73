@@ -1,6 +1,6 @@
 <!-- ═══════════════ HEADER ═══════════════ -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:05080c,45:0b2533,100:00D9FF&height=250&section=header&text=Tanmay%20Joshi&fontSize=62&fontColor=ffffff&fontAlignY=38&animation=twinkling&desc=Backend%20Engineer%20%C2%B7%20Distributed%20Systems&descSize=18&descAlignY=60&descColor=aeeeff" width="100%" alt="Tanmay Joshi" />
+  <img src="./assets/hero-banner.svg" width="100%" alt="Tanmay Joshi — Backend Engineer &amp; Distributed Systems" />
 </p>
 
 <div align="center">

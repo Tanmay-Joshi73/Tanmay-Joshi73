@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="100%" role="img" aria-label="Tanmay Joshi — Backend Engineer and Distributed Systems Hero Banner">
+  <title>Tanmay Joshi — Backend Engineer · Distributed Systems</title>
+  <defs>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#0b2533" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#05080c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00D9FF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hex-grid" width="32" height="28" patternUnits="userSpaceOnUse">
+      <path d="M16 0 L32 8 L32 20 L16 28 L0 20 L0 8 Z" fill="none" stroke="#0d1e2b" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', Consolas, Menlo, monospace; font-variant-ligatures: none; }
+
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    .ring-1 { transform-origin: 880px 150px; animation: spinCW 22s linear infinite; }
+    .ring-2 { transform-origin: 880px 150px; animation: spinCCW 15s linear infinite; }
+    .ring-3 { transform-origin: 880px 150px; animation: spinCW 9s linear infinite; }
+
+    @keyframes pcbFlow { to { stroke-dashoffset: -40; } }
+    .pcb { stroke-dasharray: 8 12; animation: pcbFlow 1.8s linear infinite; }
+
+    @keyframes scanSweep {
+      0%   { transform: translateX(-220px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateX(1150px); opacity: 0; }
+    }
+    .scanner { animation: scanSweep 5.5s ease-in-out infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .blink { animation: pulse 1.8s ease-in-out infinite; }
+
+    @keyframes waveShift {
+      0%   { transform: translateX(0px); }
+      100% { transform: translateX(-120px); }
+    }
+    .wave { animation: waveShift 3.5s linear infinite; }
+  </style>
+
+  <!-- Deep Space / Hex Canvas -->
+  <rect x="0" y="0" width="1100" height="300" rx="14" fill="#05080c"/>
+  <rect x="0" y="0" width="1100" height="300" rx="14" fill="url(#hex-grid)"/>
+  <circle cx="880" cy="150" r="210" fill="url(#core-glow)"/>
+  <rect x="1" y="1" width="1098" height="298" rx="14" fill="none" stroke="#1c3a4d" stroke-width="1.5"/>
+
+  <!-- Left Cybernetic Circuit Traces -->
+  <g fill="none" stroke="#122c3d" stroke-width="1.4">
+    <path d="M 0 68 H 140 L 170 98 H 260"/>
+    <path d="M 0 150 H 95 L 115 130 H 215"/>
+    <path d="M 0 225 H 160 L 185 200 H 275"/>
+  </g>
+  <g fill="none" stroke="#00D9FF" stroke-opacity="0.65" stroke-width="1.6">
+    <path class="pcb" d="M 0 68 H 140 L 170 98 H 260"/>
+    <path class="pcb" d="M 0 150 H 95 L 115 130 H 215"/>
+    <path class="pcb" d="M 0 225 H 160 L 185 200 H 275"/>
+  </g>
+  <circle cx="260" cy="98" r="3" fill="#00D9FF"/>
+  <circle cx="215" cy="130" r="3" fill="#3fb950"/>
+  <circle cx="275" cy="200" r="3" fill="#f2cc60"/>
+
+  <!-- Right Orbital Distributed Core -->
+  <g>
+    <!-- Outer Ring -->
+    <g class="ring-1">
+      <circle cx="880" cy="150" r="108" fill="none" stroke="#1c3a4d" stroke-width="1.5" stroke-dasharray="14 8 4 8"/>
+      <circle cx="880" cy="42" r="5" fill="#00D9FF"/>
+      <circle cx="988" cy="150" r="4" fill="#3fb950"/>
+      <circle cx="880" cy="258" r="5" fill="#f2cc60"/>
+      <circle cx="772" cy="150" r="4" fill="#00D9FF"/>
+    </g>
+    <!-- Middle Ring -->
+    <g class="ring-2">
+      <circle cx="880" cy="150" r="76" fill="none" stroke="#00D9FF" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="24 12"/>
+      <rect x="875" y="69" width="10" height="10" rx="2" fill="#00D9FF"/>
+      <rect x="875" y="221" width="10" height="10" rx="2" fill="#f2cc60"/>
+    </g>
+    <!-- Inner Ring -->
+    <g class="ring-3">
+      <circle cx="880" cy="150" r="46" fill="none" stroke="#3fb950" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="8 6"/>
+      <circle cx="926" cy="150" r="3.5" fill="#3fb950"/>
+    </g>
+    <!-- Central Isometric Cube Core -->
+    <polygon points="880,126 902,138 902,162 880,174 858,162 858,138" fill="#0b2533" stroke="#00D9FF" stroke-width="1.8"/>
+    <polyline points="858,138 880,150 902,138" fill="none" stroke="#00D9FF" stroke-width="1.4"/>
+    <line x1="880" y1="150" x2="880" y2="174" stroke="#00D9FF" stroke-width="1.4"/>
+    <text class="mono" x="880" y="196" fill="#8B98A9" font-size="9.5" text-anchor="middle">CORE · 01</text>
+  </g>
+
+  <!-- HUD Corner Brackets -->
+  <path d="M 30 46 V 26 H 52" fill="none" stroke="#00D9FF" stroke-width="1.8"/>
+  <path d="M 1048 26 H 1070 V 46" fill="none" stroke="#00D9FF" stroke-width="1.8"/>
+  <path d="M 30 254 V 274 H 52" fill="none" stroke="#00D9FF" stroke-width="1.8"/>
+  <path d="M 1048 274 H 1070 V 254" fill="none" stroke="#00D9FF" stroke-width="1.8"/>
+
+  <!-- Top Telemetry Tag -->
+  <circle class="blink" cx="62" cy="48" r="4" fill="#3fb950"/>
+  <text class="mono" x="76" y="52" fill="#00D9FF" font-size="11" font-weight="700">SYS.INIT // DISTRIBUTED INFRASTRUCTURE &amp; EVENT STREAMS</text>
+
+  <!-- Centerpiece Name (Dual-layer chromatic offset) -->
+  <text class="sans" x="302" y="142" fill="#00D9FF" fill-opacity="0.28" font-size="58" font-weight="800" letter-spacing="2">TANMAY JOSHI</text>
+  <text class="sans" x="299" y="139" fill="#ffffff" font-size="58" font-weight="800" letter-spacing="2">TANMAY JOSHI</text>
+
+  <!-- Subtitle -->
+  <text class="mono" x="301" y="176" fill="#00D9FF" font-size="16" font-weight="600">Backend Engineer  ·  Distributed Systems  ·  Cloud-Native</text>
+
+  <!-- Animated Scan Beam -->
+  <rect class="scanner" x="0" y="90" width="140" height="95" fill="url(#scan-grad)" opacity="0.25"/>
+
+  <!-- Status Pills -->
+  <g>
+    <rect x="300" y="202" width="148" height="28" rx="6" fill="#0b2533" stroke="#1c3a4d"/>
+    <text class="mono" x="374" y="220" fill="#3fb950" font-size="11" font-weight="700" text-anchor="middle">● HIGH AVAILABILITY</text>
+
+    <rect x="460" y="202" width="176" height="28" rx="6" fill="#0b2533" stroke="#1c3a4d"/>
+    <text class="mono" x="548" y="220" fill="#00D9FF" font-size="11" font-weight="700" text-anchor="middle">⚡ NESTJS · KAFKA · K8S</text>
+
+    <rect x="648" y="202" width="110" height="28" rx="6" fill="#0b2533" stroke="#1c3a4d"/>
+    <text class="mono" x="703" y="220" fill="#f2cc60" font-size="11" font-weight="700" text-anchor="middle">◈ ZERO-TRUST</text>
+  </g>
+
+  <!-- Live Throughput Waveform at Bottom -->
+  <g clip-path="inset(0 30px 0 30px)">
+    <path class="wave" d="M 0 264 Q 30 250 60 264 T 120 264 T 180 264 T 240 264 T 300 264 T 360 264 T 420 264 T 480 264 T 540 264 T 600 264 T 660 264 T 720 264 T 780 264 T 840 264 T 900 264 T 960 264 T 1020 264 T 1080 264 T 1140 264 T 1200 264 T 1260 264" fill="none" stroke="#00D9FF" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+</svg>
+
