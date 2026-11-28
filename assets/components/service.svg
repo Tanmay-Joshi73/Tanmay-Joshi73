@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" role="img" aria-label="NestJS Request Lifecycle: Controller, DTO Validation, Service Layer, Business Rules, Repository, and Database">
+  <title>SERVICE NestJS Microservice Lifecycle</title>
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D9FF"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a4a5e"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff5f56"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+    .mono { font-family: 'Fira Code','JetBrains Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace; font-variant-ligatures: none; }
+    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+    .flow-line { stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; }
+    .flow-line-slow { stroke-dasharray: 5 7; animation: dashFlow 1.8s linear infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    .live-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+
+    @keyframes svcFlow {
+      0%   { transform: translate(195px, 92px); opacity: 0; }
+      10%  { transform: translate(195px, 92px); opacity: 1; }
+      35%  { transform: translate(195px, 210px); opacity: 1; }
+      60%  { transform: translate(195px, 325px); opacity: 1; }
+      85%  { transform: translate(195px, 445px); opacity: 1; }
+      95%,100% { transform: translate(195px, 515px); opacity: 0; }
+    }
+    .pkt-svc { animation: svcFlow 5.5s linear infinite; }
+    
+  </style>
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="998" height="578" rx="10" fill="#05080c" stroke="#1c3a4d" stroke-width="1.5"/>
+  <!-- Header Bar -->
+  <path d="M1 11a10 10 0 0 1 10-10h978a10 10 0 0 1 10 10v28H1z" fill="#0b2533"/>
+  <line x1="1" y1="39" x2="999" y2="39" stroke="#1c3a4d" stroke-width="1"/>
+  <circle class="live-dot" cx="20" cy="20" r="4" fill="#00D9FF"/>
+  <text class="mono" x="32" y="24" fill="#00D9FF" font-size="11" font-weight="700">COMPONENT 03</text>
+  <text class="sans" x="500" y="24" fill="#ffffff" font-size="13" font-weight="600" text-anchor="middle">SERVICE — Business Logic &amp; NestJS Microservices</text>
+  <text class="mono" x="982" y="24" fill="#8B98A9" font-size="11" text-anchor="end">Controller · DTO · Repository</text>
+
+    <rect x="35" y="72" width="320" height="60" rx="7" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.4"/>
+  <text class="mono" x="50" y="92" fill="#00D9FF" font-size="10" font-weight="700">1. CONTROLLER</text>
+  <text class="mono" x="340" y="92" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">OrdersController.create()</text>
+  <text class="sans" x="50" y="114" fill="#8B98A9" font-size="10.5">Receives HTTP POST + req.user</text>  <line x1="195" y1="132" x2="195" y2="148" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>  <rect x="35" y="152" width="320" height="60" rx="7" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.4"/>
+  <text class="mono" x="50" y="172" fill="#00D9FF" font-size="10" font-weight="700">2. DTO VALIDATION</text>
+  <text class="mono" x="340" y="172" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">CreateOrderDto</text>
+  <text class="sans" x="50" y="194" fill="#8B98A9" font-size="10.5">ValidationPipe checks types &amp; constraints</text>  <line x1="195" y1="212" x2="195" y2="228" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>  <rect x="35" y="232" width="320" height="60" rx="7" fill="#0a121a" stroke="#00D9FF" stroke-width="1.4"/>
+  <text class="mono" x="50" y="252" fill="#00D9FF" font-size="10" font-weight="700">3. SERVICE LAYER</text>
+  <text class="mono" x="340" y="252" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">OrderService.createOrder()</text>
+  <text class="sans" x="50" y="274" fill="#8B98A9" font-size="10.5">Orchestrates business rules &amp; checks</text>  <line x1="195" y1="292" x2="195" y2="308" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>  <rect x="35" y="312" width="320" height="60" rx="7" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.4"/>
+  <text class="mono" x="50" y="332" fill="#00D9FF" font-size="10" font-weight="700">4. BUSINESS RULES</text>
+  <text class="mono" x="340" y="332" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">Verify Product &amp; Stock</text>
+  <text class="sans" x="50" y="354" fill="#8B98A9" font-size="10.5">Throws NotFoundException if missing</text>  <line x1="195" y1="372" x2="195" y2="388" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>  <rect x="35" y="392" width="320" height="60" rx="7" fill="#0a121a" stroke="#2a4a5e" stroke-width="1.4"/>
+  <text class="mono" x="50" y="412" fill="#00D9FF" font-size="10" font-weight="700">5. REPOSITORY</text>
+  <text class="mono" x="340" y="412" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">OrderRepository.create()</text>
+  <text class="sans" x="50" y="434" fill="#8B98A9" font-size="10.5">Maps domain entity to persistence</text>  <line x1="195" y1="452" x2="195" y2="468" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>  <rect x="35" y="472" width="320" height="60" rx="7" fill="#0a121a" stroke="#3fb950" stroke-width="1.4"/>
+  <text class="mono" x="50" y="492" fill="#3fb950" font-size="10" font-weight="700">6. DATABASE</text>
+  <text class="mono" x="340" y="492" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">PostgreSQL / Redis</text>
+  <text class="sans" x="50" y="514" fill="#8B98A9" font-size="10.5">Persists order &amp; invalidates/updates cache</text>
+
+  <!-- Side interactions from Service Layer -->
+  <line x1="355" y1="262" x2="430" y2="140" stroke="#2a4a5e" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow-cyan)"/>
+  <rect x="434" y="92" width="535" height="66" rx="7" fill="#070d13" stroke="#1c3a4d" stroke-width="1.2"/>
+  <text class="mono" x="450" y="116" fill="#00D9FF" font-size="11" font-weight="700">SERVICE-TO-SERVICE COMMUNICATION</text>
+  <text class="sans" x="450" y="138" fill="#e6edf3" font-size="11">OrderService calls ProductService.findById(dto.productId) before creating order.</text>
+
+  <line x1="355" y1="275" x2="430" y2="210" stroke="#f2cc60" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow-amber)"/>
+  <rect x="434" y="176" width="535" height="66" rx="7" fill="#070d13" stroke="#f2cc60" stroke-width="1.1"/>
+  <text class="mono" x="450" y="200" fill="#f2cc60" font-size="11" font-weight="700">DOMAIN EVENT CREATION (ASYNC)</text>
+  <text class="sans" x="450" y="222" fill="#e6edf3" font-size="11">Emits order.created event to Kafka after persistence succeeds.</text>
+
+  <g class="pkt-svc"><circle r="7" fill="#00D9FF" opacity="0.25"/><circle r="3.5" fill="#00D9FF"/></g>
+
+  <!-- OrderService Code -->
+  <rect x="434" y="262" width="535" height="270" rx="6" fill="#05080c" stroke="#1c3a4d" stroke-width="1"/>
+  <rect x="434" y="262" width="535" height="24" rx="6" fill="#0b2533"/>
+  <rect x="434" y="280" width="535" height="6" fill="#0b2533"/>
+  <text class="mono" x="446" y="278" fill="#00D9FF" font-size="10.5" font-weight="700">order.service.ts — NestJS Order-Processing Implementation</text>
+  <text class="mono" x="446" y="304" fill="#00D9FF" font-size="11" xml:space="preserve">async createOrder(userId: string, dto: CreateOrderDto) {</text>
+  <text class="mono" x="446" y="320" fill="#e6edf3" font-size="11" xml:space="preserve">    const product = await this.productService.findById(</text>
+  <text class="mono" x="446" y="336" fill="#e6edf3" font-size="11" xml:space="preserve">        dto.productId</text>
+  <text class="mono" x="446" y="352" fill="#e6edf3" font-size="11" xml:space="preserve">    );</text>
+  <text class="mono" x="446" y="368" fill="#e6edf3" font-size="11" xml:space="preserve"></text>
+  <text class="mono" x="446" y="384" fill="#f2cc60" font-size="11" xml:space="preserve">    if (!product) {</text>
+  <text class="mono" x="446" y="400" fill="#ff5f56" font-size="11" xml:space="preserve">        throw new NotFoundException(&#x27;Product not found&#x27;);</text>
+  <text class="mono" x="446" y="416" fill="#f2cc60" font-size="11" xml:space="preserve">    }</text>
+  <text class="mono" x="446" y="432" fill="#e6edf3" font-size="11" xml:space="preserve"></text>
+  <text class="mono" x="446" y="448" fill="#3fb950" font-size="11" xml:space="preserve">    return this.orderRepository.create({</text>
+  <text class="mono" x="446" y="464" fill="#3fb950" font-size="11" xml:space="preserve">        userId,</text>
+  <text class="mono" x="446" y="480" fill="#3fb950" font-size="11" xml:space="preserve">        productId: product.id,</text>
+  <text class="mono" x="446" y="496" fill="#3fb950" font-size="11" xml:space="preserve">        quantity: dto.quantity</text>
+  <text class="mono" x="446" y="512" fill="#3fb950" font-size="11" xml:space="preserve">    });</text>
+  <text class="mono" x="446" y="528" fill="#00D9FF" font-size="11" xml:space="preserve">}</text>
+</svg>

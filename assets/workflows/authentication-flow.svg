@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" role="img" aria-label="Authentication and RBAC workflow SVG">
+  <title>Authentication Flow — JWT &amp; RBAC</title>
+  <defs>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D9FF"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff5f56"/>
+    </marker>
+  </defs>
+  <style>text { font-family: 'Fira Code', 'JetBrains Mono', Consolas, Menlo, monospace; font-variant-ligatures: none; }</style>
+
+  <rect x="1" y="1" width="958" height="318" rx="10" fill="#05080c" stroke="#1c3a4d" stroke-width="1.5"/>
+  <path d="M1 11a10 10 0 0 1 10-10h938a10 10 0 0 1 10 10v26H1z" fill="#0b2533"/>
+  <text x="20" y="23" fill="#00D9FF" font-size="11.5" font-weight="700">AUTHENTICATION WORKFLOW — JWT VERIFICATION &amp; RBAC</text>
+
+  <rect x="24" y="76" width="145" height="56" rx="6" fill="#0b1822" stroke="#2a4a5e"/>
+  <text x="96" y="100" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">Bearer Token</text>
+  <text x="96" y="118" fill="#8B98A9" font-size="9" text-anchor="middle">Authorization Header</text>
+
+  <line x1="169" y1="104" x2="205" y2="104" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <rect x="208" y="76" width="165" height="56" rx="6" fill="#0b2533" stroke="#00D9FF"/>
+  <text x="290" y="100" fill="#00D9FF" font-size="10.5" font-weight="700" text-anchor="middle">JWT Signature</text>
+  <text x="290" y="118" fill="#e6edf3" font-size="9" text-anchor="middle">Verify Key + exp</text>
+
+  <line x1="373" y1="104" x2="412" y2="104" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <rect x="415" y="76" width="165" height="56" rx="6" fill="#0b2533" stroke="#00D9FF"/>
+  <text x="497" y="100" fill="#00D9FF" font-size="10.5" font-weight="700" text-anchor="middle">RBAC Policy</text>
+  <text x="497" y="118" fill="#e6edf3" font-size="9" text-anchor="middle">Evaluate Roles</text>
+
+  <line x1="580" y1="104" x2="635" y2="104" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-g)"/>
+
+  <rect x="638" y="76" width="294" height="56" rx="6" fill="#081a12" stroke="#3fb950"/>
+  <text x="785" y="100" fill="#3fb950" font-size="11" font-weight="700" text-anchor="middle">200 / Proceed to Service</text>
+  <text x="785" y="118" fill="#8B98A9" font-size="9" text-anchor="middle">req.user attached to execution context</text>
+
+  <!-- Failure Paths -->
+  <path d="M 290 132 L 290 212 L 360 212" fill="none" stroke="#ff5f56" stroke-width="1.4" marker-end="url(#arr-r)"/>
+  <rect x="363" y="186" width="245" height="52" rx="6" fill="#180d11" stroke="#ff5f56"/>
+  <text x="485" y="208" fill="#ff5f56" font-size="10.5" font-weight="700" text-anchor="middle">401 Unauthorized</text>
+  <text x="485" y="226" fill="#8B98A9" font-size="9" text-anchor="middle">Invalid or expired JWT</text>
+
+  <path d="M 497 132 L 497 268 L 635 268" fill="none" stroke="#f2cc60" stroke-width="1.4" marker-end="url(#arr-r)"/>
+  <rect x="638" y="242" width="294" height="52" rx="6" fill="#18140b" stroke="#f2cc60"/>
+  <text x="785" y="264" fill="#f2cc60" font-size="10.5" font-weight="700" text-anchor="middle">403 Forbidden</text>
+  <text x="785" y="282" fill="#8B98A9" font-size="9" text-anchor="middle">Authenticated, but missing required role</text>
+</svg>

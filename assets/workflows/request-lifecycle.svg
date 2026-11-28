@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" width="100%" role="img" aria-label="Complete end-to-end backend request lifecycle animation">
+  <title>Complete Request Lifecycle — Sync HTTP &amp; Async Kafka</title>
+  <defs>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D9FF"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Fira Code', 'JetBrains Mono', Consolas, Menlo, monospace; font-variant-ligatures: none; }
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+    .flow { stroke-dasharray: 4 6; animation: dash 1s linear infinite; }
+
+    /* 16s end-to-end lifecycle */
+    @keyframes reqTravel {
+      0%   { transform: translateX(0px); opacity: 0; }
+      5%   { transform: translateX(0px); opacity: 1; }
+      20%  { transform: translateX(175px); opacity: 1; }
+      38%  { transform: translateX(350px); opacity: 1; }
+      56%  { transform: translateX(525px); opacity: 1; }
+      74%  { transform: translateX(700px); opacity: 1; }
+      82%  { transform: translateX(700px); opacity: 0; }
+      100% { transform: translateX(700px); opacity: 0; }
+    }
+    @keyframes asyncTravel {
+      0%, 72% { transform: translateX(0px); opacity: 0; }
+      75%     { transform: translateX(0px); opacity: 1; }
+      92%     { transform: translateX(175px); opacity: 1; }
+      98%,100%{ transform: translateX(175px); opacity: 0; }
+    }
+    @keyframes respReturn {
+      0%, 73% { transform: translateX(525px); opacity: 0; }
+      76%     { transform: translateX(525px); opacity: 1; }
+      92%     { transform: translateX(0px); opacity: 1; }
+      96%,100%{ transform: translateX(0px); opacity: 0; }
+    }
+    @keyframes barSweep {
+      0%   { width: 0px; }
+      100% { width: 980px; }
+    }
+    .pkt-sync { animation: reqTravel 16s linear infinite; }
+    .pkt-async { animation: asyncTravel 16s linear infinite; }
+    .pkt-resp { animation: respReturn 16s linear infinite; }
+    .bar { animation: barSweep 16s linear infinite; }
+
+    /* Hover-to-pause when opened directly in browser */
+    svg:hover * { animation-play-state: paused; }
+  </style>
+
+  <rect x="1" y="1" width="1058" height="438" rx="10" fill="#05080c" stroke="#1c3a4d" stroke-width="1.5"/>
+  <path d="M1 11a10 10 0 0 1 10-10h1038a10 10 0 0 1 10 10v28H1z" fill="#0b2533"/>
+  <text x="22" y="24" fill="#00D9FF" font-size="12" font-weight="700">END-TO-END REQUEST LIFECYCLE — POST /api/v1/orders</text>
+  <text x="1038" y="24" fill="#8B98A9" font-size="10.5" text-anchor="end">16s Loop · Hover to Pause (Direct View)</text>
+
+  <!-- Main Track -->
+  <rect x="20" y="54" width="1020" height="206" rx="8" fill="#070d13" stroke="#162d3d"/>
+  <text x="38" y="76" fill="#8B98A9" font-size="10" font-weight="700">SYNCHRONOUS REQUEST + NON-BLOCKING KAFKA BRANCH</text>
+
+  <!-- Sync Line -->
+  <line x1="95" y1="145" x2="795" y2="145" stroke="#14394c" stroke-width="4"/>
+  <line class="flow" x1="95" y1="145" x2="795" y2="145" stroke="#00D9FF" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#arr-c)"/>
+  <circle class="pkt-sync" cx="95" cy="145" r="6" fill="#00D9FF"/>
+
+  <!-- Async Line to Events -->
+  <line x1="795" y1="145" x2="965" y2="145" stroke="#2c2614" stroke-width="4"/>
+  <line class="flow" x1="795" y1="145" x2="965" y2="145" stroke="#f2cc60" stroke-width="1.5" marker-end="url(#arr-a)"/>
+  <circle class="pkt-async" cx="795" cy="145" r="6" fill="#f2cc60"/>
+
+  <!-- Return Line (Service -> Client) -->
+  <line x1="620" y1="220" x2="95" y2="220" stroke="#0f291c" stroke-width="3"/>
+  <line x1="620" y1="220" x2="95" y2="220" stroke="#3fb950" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arr-g)"/>
+  <circle class="pkt-resp" cx="95" cy="220" r="5" fill="#3fb950"/>
+  <text x="357" y="212" fill="#3fb950" font-size="9.5" text-anchor="middle">HTTP 201 Created returned immediately (does not wait for Kafka)</text>
+
+  <!-- 6 Nodes -->
+  <g>
+    <rect x="38" y="106" width="114" height="76" rx="6" fill="#0b1822" stroke="#2a4a5e"/>
+    <text x="95" y="140" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">CLIENT</text>
+    <text x="95" y="158" fill="#00D9FF" font-size="8.5" text-anchor="middle">1. Send POST</text>
+  </g>
+  <g>
+    <rect x="213" y="106" width="114" height="76" rx="6" fill="#0b2533" stroke="#00D9FF"/>
+    <text x="270" y="140" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">NGINX</text>
+    <text x="270" y="158" fill="#8B98A9" font-size="8.5" text-anchor="middle">2-3. Route &amp; RL</text>
+  </g>
+  <g>
+    <rect x="388" y="106" width="114" height="76" rx="6" fill="#0b2533" stroke="#00D9FF"/>
+    <text x="445" y="140" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">AUTH</text>
+    <text x="445" y="158" fill="#8B98A9" font-size="8.5" text-anchor="middle">4-5. JWT &amp; RBAC</text>
+  </g>
+  <g>
+    <rect x="563" y="106" width="114" height="76" rx="6" fill="#0b2533" stroke="#00D9FF"/>
+    <text x="620" y="140" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">SERVICE</text>
+    <text x="620" y="158" fill="#8B98A9" font-size="8.5" text-anchor="middle">6-7. DTO &amp; Rules</text>
+  </g>
+  <g>
+    <rect x="738" y="106" width="114" height="76" rx="6" fill="#0b2533" stroke="#00D9FF"/>
+    <text x="795" y="140" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">DATA</text>
+    <text x="795" y="158" fill="#8B98A9" font-size="8.5" text-anchor="middle">8-9. Redis &amp; SQL</text>
+  </g>
+  <g>
+    <rect x="910" y="106" width="114" height="76" rx="6" fill="#18140b" stroke="#f2cc60"/>
+    <text x="967" y="140" fill="#f2cc60" font-size="11" font-weight="700" text-anchor="middle">EVENTS</text>
+    <text x="967" y="158" fill="#8B98A9" font-size="8.5" text-anchor="middle">10-11. Kafka</text>
+  </g>
+
+  <!-- Progress Bar -->
+  <rect x="40" y="244" width="980" height="4" rx="2" fill="#10222f"/>
+  <rect class="bar" x="40" y="244" width="0" height="4" rx="2" fill="#00D9FF"/>
+
+  <!-- 11-Step Breakdown -->
+  <rect x="20" y="276" width="1020" height="144" rx="8" fill="#070d13" stroke="#1c3a4d"/>
+  <text x="38" y="300" fill="#00D9FF" font-size="10.5" font-weight="700">11-STAGE EXECUTION TRACE</text>
+
+  <text x="38" y="326" fill="#e6edf3" font-size="10">1. Client sends HTTPS POST + JWT</text>
+  <text x="38" y="348" fill="#e6edf3" font-size="10">2. Nginx terminates TLS &amp; checks rate limit</text>
+  <text x="38" y="370" fill="#e6edf3" font-size="10">3. Nginx proxies to Auth / Order upstream</text>
+  <text x="38" y="392" fill="#e6edf3" font-size="10">4. AuthGuard extracts &amp; verifies JWT signature</text>
+
+  <text x="385" y="326" fill="#e6edf3" font-size="10">5. RBAC guard confirms user permissions</text>
+  <text x="385" y="348" fill="#e6edf3" font-size="10">6. Controller validates CreateOrderDto</text>
+  <text x="385" y="370" fill="#e6edf3" font-size="10">7. OrderService executes business rules</text>
+  <text x="385" y="392" fill="#e6edf3" font-size="10">8. Redis cache-aside lookup for product</text>
+
+  <text x="720" y="326" fill="#e6edf3" font-size="10">9. PostgreSQL persists order row</text>
+  <text x="720" y="348" fill="#f2cc60" font-size="10">10. Emit order.created (non-blocking)</text>
+  <text x="720" y="370" fill="#3fb950" font-size="10">11. Return 201 Created to Client</text>
+  <text x="720" y="392" fill="#8B98A9" font-size="9.5">    Consumers process asynchronously</text>
+</svg>

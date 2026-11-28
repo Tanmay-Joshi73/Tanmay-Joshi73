@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" role="img" aria-label="Redis Cache-Aside and PostgreSQL workflow SVG">
+  <title>Cache Flow — Redis &amp; PostgreSQL</title>
+  <defs>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D9FF"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <style>text { font-family: 'Fira Code', 'JetBrains Mono', Consolas, Menlo, monospace; font-variant-ligatures: none; }</style>
+
+  <rect x="1" y="1" width="958" height="318" rx="10" fill="#05080c" stroke="#1c3a4d" stroke-width="1.5"/>
+  <path d="M1 11a10 10 0 0 1 10-10h938a10 10 0 0 1 10 10v26H1z" fill="#0b2533"/>
+  <text x="20" y="23" fill="#00D9FF" font-size="11.5" font-weight="700">CACHE-ASIDE WORKFLOW — REDIS HIT / MISS &amp; POSTGRESQL</text>
+
+  <rect x="28" y="132" width="150" height="60" rx="6" fill="#0b1822" stroke="#2a4a5e"/>
+  <text x="103" y="158" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">Service Read</text>
+  <text x="103" y="176" fill="#00D9FF" font-size="9" text-anchor="middle">getProduct(id)</text>
+
+  <line x1="178" y1="162" x2="220" y2="162" stroke="#00D9FF" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <rect x="223" y="132" width="170" height="60" rx="6" fill="#0b2533" stroke="#00D9FF"/>
+  <text x="308" y="158" fill="#00D9FF" font-size="10.5" font-weight="700" text-anchor="middle">Redis Lookup</text>
+  <text x="308" y="176" fill="#e6edf3" font-size="9" text-anchor="middle">GET product:{id}</text>
+
+  <!-- Hit -->
+  <path d="M 393 145 L 450 96 L 495 96" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-g)"/>
+  <rect x="498" y="68" width="430" height="56" rx="6" fill="#081a12" stroke="#3fb950"/>
+  <text x="713" y="92" fill="#3fb950" font-size="11" font-weight="700" text-anchor="middle">CACHE HIT → Return Cached JSON (&lt;2ms)</text>
+  <text x="713" y="110" fill="#8B98A9" font-size="9" text-anchor="middle">Bypasses PostgreSQL completely</text>
+
+  <!-- Miss -->
+  <path d="M 393 178 L 450 226 L 495 226" fill="none" stroke="#f2cc60" stroke-width="1.6" marker-end="url(#arr-a)"/>
+  <rect x="498" y="196" width="190" height="60" rx="6" fill="#18140b" stroke="#f2cc60"/>
+  <text x="593" y="222" fill="#f2cc60" font-size="10.5" font-weight="700" text-anchor="middle">CACHE MISS → SQL</text>
+  <text x="593" y="240" fill="#8B98A9" font-size="9" text-anchor="middle">PostgreSQL Query</text>
+
+  <line x1="688" y1="226" x2="725" y2="226" stroke="#f2cc60" stroke-width="1.5" marker-end="url(#arr-a)"/>
+
+  <rect x="728" y="196" width="200" height="60" rx="6" fill="#0b1822" stroke="#00D9FF"/>
+  <text x="828" y="222" fill="#00D9FF" font-size="10.5" font-weight="700" text-anchor="middle">SETEX 300s &amp; Return</text>
+  <text x="828" y="240" fill="#8B98A9" font-size="9" text-anchor="middle">Populate Redis Cache</text>
+</svg>
