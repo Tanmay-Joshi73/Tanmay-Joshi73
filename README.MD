@@ -34,31 +34,9 @@
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:05080c,50:0b2533,100:05080c&height=60&section=header&text=%F0%9F%8E%AF%20Current%20Journey&fontSize=24&fontColor=00D9FF&fontAlignY=52" width="100%" alt="Current Journey" />
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%E2%97%8F%20STATUS-Available%20for%20opportunities-00D9FF?style=for-the-badge&labelColor=05080c" alt="Status" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/BUILDING-Production--grade%20microservices%20with%20NestJS%20%26%20Node.js-0b2533?style=for-the-badge&labelColor=05080c&logo=nestjs&logoColor=00D9FF" alt="BUILDING" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/EXPLORING-System%20design%2C%20Kafka%20event%20streams%20%26%20K8s%20orchestration-0b2533?style=for-the-badge&labelColor=05080c&logo=apachekafka&logoColor=00D9FF" alt="EXPLORING" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/FOCUSED%20ON-Backend%20architecture%2C%20DB%20optimization%20%26%20DevOps%20pipelines-0b2533?style=for-the-badge&labelColor=05080c&logo=postgresql&logoColor=00D9FF" alt="FOCUSED ON" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/OPEN%20TO-Backend%20%26%20infra%20collaborations%2C%20the%20more%20complex%20the%20better-0b2533?style=for-the-badge&labelColor=05080c" alt="OPEN TO" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/ASK%20ME%20ABOUT-Backend.%20Only%20backend.%20Nothing%20more.-0b2533?style=for-the-badge&labelColor=05080c&logo=nodedotjs&logoColor=00D9FF" alt="ASK ME ABOUT" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/REACH%20ME-tanmayjoshi072%40gmail.com-0b2533?style=for-the-badge&labelColor=05080c&logo=gmail&logoColor=00D9FF" alt="REACH ME" />
+  <a href="mailto:tanmayjoshi072@gmail.com">
+    <img src="./assets/current-journey.svg" width="100%" alt="Current Journey — Available for opportunities, building NestJS microservices, exploring system design, Kafka &amp; K8s" />
+  </a>
 </p>
 
 <br>
